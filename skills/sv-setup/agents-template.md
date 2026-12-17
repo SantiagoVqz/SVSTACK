@@ -15,6 +15,10 @@
 
 [docs/agents/app-map.md](docs/agents/app-map.md): how to launch and drive the app, and what proves each feature works.
 
+## Where to find things
+
+- [`[path]`]([path]): [what it covers]
+
 ## Risky areas
 
 Stop and ask before changing these:

@@ -15,6 +15,8 @@ description: Use once per repo when the user asks to set it up for agents ("set 
 
 If `AGENTS.md` already has a `## Commands` section and `docs/agents/app-map.md` exists, setup has run. Say so and stop: the docs are kept current by the changes that touch them. Fix only what the user points out.
 
+If only one of them exists, setup is half done: write only the missing parts.
+
 ## 2. Read the repo
 
 Look things up yourself; ask the user only what the repo can't answer.
@@ -23,7 +25,7 @@ Look things up yourself; ask the user only what the repo can't answer.
 - **App surface:** routes, pages, screens, CLI commands or API endpoints, from the router, the pages folder or the command definitions.
 - **Launch and drive:** how the app starts locally (command, port, env vars, seed data, test user) and what can drive it (an existing e2e harness first, otherwise a browser tool, HTTP or the CLI itself).
 - **Risky areas:** code touching migrations, auth and permissions, payments, personal data, public APIs, data deletion, infra and deploy config. Name the actual paths.
-- **Existing docs:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`. Keep what's there; don't repeat it.
+- **Existing docs:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`, and other docs for agents or developers. Keep what's there; don't repeat it.
 
 ## 3. Ask once
 
@@ -36,7 +38,7 @@ Use [agents-template.md](agents-template.md) for `AGENTS.md` and [app-map-templa
 - If `AGENTS.md` exists, add the missing sections and leave the rest as it is.
 - Leave out any command the repo doesn't have, rather than writing "none".
 - Each app map entry is short: where it is, what a user does there, and what proves it works.
-- If `CLAUDE.md` exists without a pointer to `AGENTS.md`, add the line `@AGENTS.md`. If it doesn't exist, create it with only that line.
+- Make `CLAUDE.md` a symlink to `AGENTS.md` (`ln -s AGENTS.md CLAUDE.md`), since Claude Code reads only `CLAUDE.md`. If `CLAUDE.md` has its own content, fold it into `AGENTS.md` and ask before replacing the file.
 
 Don't commit. The user reviews the diff.
 
