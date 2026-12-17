@@ -1,0 +1,81 @@
+# SV-SKILLS design
+
+Skills for my work as a software developer, usable in any agent (Claude Code, Codex, Gemini, Cursor). Ideas are borrowed from Matt Pocock, Addy Osmani, PSTACK and Level8; the process is my own.
+
+## Goals
+
+1. **Understand the work and the skills.** I can open any skill and know what it does in 30 seconds, and every reply says what shaped its decisions.
+2. **Builds go smoothly and quickly, with me present.** Not an away-from-keyboard process.
+3. **Planning clarifies purpose, without planning the "how" for others.** Whoever builds a piece decides how.
+4. **The project stays consistent over time.**
+5. **Efficient, and each skill works on its own.** Not small for its own sake. Development never depends on the skills.
+6. **Improves from real use.**
+7. **Review is the new bottleneck.** Agents write code faster than people can review it, so every change is shaped to be cheap to review.
+
+## Ideas borrowed
+
+| Goal | Idea | From |
+|---|---|---|
+| 1 | Restate the goal in plain words before acting | PSTACK |
+| 1 | Replies name the rule that changed a decision | PSTACK |
+| 2 | Every task states its goal, a pass/fail done check, and the proof wanted | PSTACK |
+| 2 | Proof means running the real thing, not "it compiles" | PSTACK, Level8 |
+| 2 | Test first | Matt |
+| 3 | Interview in rounds, each question with a recommended answer | Matt |
+| 3 | Settle open questions with a quick prototype, not a debate | PSTACK |
+| 3 | Planning depth set by risk (migrations, auth, payments, personal data) | Level8 |
+| 3 | Spec and tickets exist to keep conversations small | Matt |
+| 4 | Agent docs, such as an app map, that make every task start faster | PSTACK |
+| 6 | A mistake seen twice becomes a check or a skill edit | PSTACK, Matt |
+| 7 | The agent proves its own work; reviewers check evidence, not every line | PSTACK |
+| 7 | A different agent than the author reviews, and keeps only findings it can show failing | PSTACK, Addy |
+| 7 | Small PRs with a one-minute briefing | PSTACK |
+| 7 | Review comments that repeat become checks | PSTACK, Matt |
+
+Left out on purpose: lifecycle textbooks, multi-model panels, overnight runs, ticket graphs, scripts and hooks everywhere. Add one only when a goal needs it.
+
+## Skills
+
+| Skill | Does | How |
+|---|---|---|
+| **setup** | Makes a repo easy for any agent to work in. Run once per repo. | Reads the repo and writes the agent docs: commands, app map, risky areas. Asks only about what it can't find. |
+| **interview** | Settles a feature's purpose before building. | Rounds of questions with recommended answers. Ends with a GitHub issue if the work outlasts a session or goes to a teammate; otherwise a short summary. |
+| **build** | Builds one piece of work while I'm present. | States goal, done check and proof. Tests first, verifies in the running app using the app map. Keeps the agent docs current. Ends by running review. |
+| **review** | Makes any change cheap to review: my agent's work or a teammate's PR. | A fresh agent re-runs the proof, checks the diff against the code principles, and returns a review packet: one-minute summary, proof, the few spots worth a careful look, and only problems it can show failing. |
+| **reflect** | Improves the set from real use. | Turns "that took too long" or a repeated mistake into a check or a skill edit I approve. |
+| **write-skill** | Creates or changes a skill. | I approve the skill card; it writes the rest; I judge it by using it. |
+
+## Code principles
+
+The code every skill writes or reviews follows these. Setup adds them to each repo's `AGENTS.md`, so agents follow them even without the skills, and review checks every diff against them.
+
+1. **Smallest change that solves the problem.** Prefer deleting code to adding it.
+2. **Subtract before you add.** Remove dead or obsolete code before building on top of it.
+3. **No speculative code.** No options, guards or abstractions nobody needs yet.
+4. **Almost no comments.** Only a reason the code can't show: a workaround, a gotcha, a link. One line.
+5. **Easy to read.** Fewer layers, no hidden state, one way to do each thing.
+6. **Fix the cause, not the symptom.** Reproduce a bug before changing code.
+7. **Test what users can see,** not internals, so tests survive a refactor.
+8. **Prove it works on the real thing.** "It compiles" or "tests pass" alone is not proof.
+
+## Agent docs stay current without re-running setup
+
+Setup runs once. After that:
+- A change that adds or alters a screen, route, command or risky area updates the agent docs in the same commit.
+- An agent that finds a doc wrong while working fixes it in the same change.
+
+## Skill card
+
+Every skill opens with five lines, and I approve these before the rest is written:
+
+- **Does:** the outcome.
+- **How:** the approach, in one or two sentences.
+- **When:** what triggers it.
+- **Settings:** the choices that control its speed or depth, with current values.
+- **Reports:** what it says at the end.
+
+## Lessons from claude-skills
+
+- Co-writing every outline and sentence with me was the wrong level. I approve what a skill does and how; the wording is the agent's job.
+- Plumbing came before value: a project profile, a three-backend tracker layer, chained commands. Build one skill end to end, use it, then add.
+- A seven-step build process with evals for every skill was too heavy. Evals only for a skill that keeps misbehaving.
