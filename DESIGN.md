@@ -39,11 +39,24 @@ Left out on purpose: lifecycle textbooks, multi-model panels, overnight runs, ti
 | Skill | Does | How |
 |---|---|---|
 | **setup** | Makes a repo easy for any agent to work in. Run once per repo. | Reads the repo and writes the agent docs: commands, app map, risky areas. Asks only about what it can't find. |
-| **interview** | Settles a feature's purpose before building. | Rounds of questions with recommended answers. Ends with a GitHub issue if the work outlasts a session or goes to a teammate; otherwise a short summary. |
-| **build** | Builds one piece of work while I'm present. | States goal, done check and proof. Tests first, verifies in the running app using the app map. Keeps the agent docs current. Ends by running review. |
+| **interview** | Settles a feature's purpose before building. | Rounds of questions with recommended answers. Ends by judging whether the feature fits one build session: if yes, one GitHub issue or a short summary; if not, a parent issue with sub-issues, each sized to one fresh session (goal, done, proof; not the how). |
+| **build** | Builds one piece of work while I'm present. | States goal, done check and proof. Tests first, verifies in the running app using the app map. Keeps the agent docs current. Ends by running review. Later becomes a hub that picks a building style (TDD, prototype-first, …), each its own skill; TDD stays inside until a second style exists. |
 | **review** | Makes any change cheap to review: my agent's work or a teammate's PR. | A fresh agent re-runs the proof, checks the diff against the code principles, and returns a review packet: one-minute summary, proof, the few spots worth a careful look, and only problems it can show failing. |
 | **reflect** | Improves the set from real use. | Turns "that took too long" or a repeated mistake into a check or a skill edit I approve. |
 | **write-skill** | Creates or changes a skill. | I approve the skill card; it writes the rest; I judge it by using it. |
+
+## Tools I run myself
+
+Skills I type when I need them; no other skill calls them.
+
+| Tool | Does |
+|---|---|
+| **handoff** | When a session runs out of context mid-work: commits at a working point and notes on the issue what's done and what's left, so a fresh session picks it up. To build later. |
+
+## Later
+
+- **Cross-agent review:** what one agent builds, another reviews automatically (Claude builds, Codex reviews).
+- **Cleanups become lint rules:** when review keeps flagging the same kind of cleanup, reflect turns it into a lint rule or check, so it can't come back.
 
 ## Code principles
 

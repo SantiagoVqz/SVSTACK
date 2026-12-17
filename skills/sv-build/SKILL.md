@@ -1,0 +1,58 @@
+---
+name: sv-build
+description: Use when the user asks to build, implement or fix something while they're present - a GitHub issue ("build #42", "implement this issue"), or a feature or bug described in chat. Builds it test first, proves it works in the running app, runs sv-review, and opens one PR with the review packet as its description. Not for planning a feature before it's built, or for reviewing someone else's change.
+---
+
+# Build
+
+- **Does:** builds one GitHub issue, or a description, into one PR that's ready for review.
+- **How:** restates the goal, writes a failing test, then the code, proves it in the running app, runs review, and opens the PR.
+- **When:** the user has an issue, feature or bug to build and is there to answer questions.
+- **Settings:** test first: on. Wait for a yes before coding: only when the approach touches a risky area.
+- **Reports:** the review packet, plus one line on where the time went.
+
+Follow the code principles in `AGENTS.md`. When one changes a decision, say which one and what it changed.
+
+## 1. Restate
+
+Read the issue with `gh issue view [n] --comments`, or the user's description. Read `AGENTS.md` and `docs/agents/app-map.md` if they exist.
+
+Restate in plain words:
+- **Goal:** what changes for the user.
+- **Done:** a check that passes or fails. If the issue has none, propose one.
+- **Proof:** what you'll show at the end: test output, a screenshot, a stored value, a command's output.
+
+Ask any questions now, in one round, each with a recommended answer. Don't ask what the repo can answer.
+
+## 2. Approach
+
+In a few lines: the files you'll change, what you'll delete, and the data shape if there is one. Prefer the smallest change and removing code before adding it.
+
+If the approach touches a risky area from `AGENTS.md`, wait for the user's yes. Otherwise, start.
+
+Branch from the base branch, following the repo's branch naming if it has one, otherwise `[issue number]-[short-name]`.
+
+## 3. Test first
+
+- **Bug:** reproduce it first, with a test or command that fails the way the user sees it.
+- **Feature:** write the smallest test of behavior a user can observe.
+
+Run the test and confirm it fails for the intended reason, not an import or setup error. Then write the code until it passes, and run the fast checks from `AGENTS.md`.
+
+When a test would need heavy setup or fakes for half the app, say so and use the closest real check from step 4 instead.
+
+## 4. Prove it in the running app
+
+Use the app map to launch the app, drive the changed flow and capture the proof. If something stops you from running it, such as a service that's down, report the change as "not proven" and why. Never claim proof you didn't see.
+
+## 5. Keep the docs current
+
+If the change adds or alters a command, screen, route or risky area, update `AGENTS.md` or the app map in the same commit.
+
+## 6. Review and open the PR
+
+Commit, then run `sv-review` on the branch. Fix the problems it proves and run it again. Show the user the packet and ask to push and open the PR. On yes, open it with `gh pr create`, using the packet as the body and ending with `Closes #[n]` when there's an issue. Never merge.
+
+## 7. Report
+
+The review packet, then one line on where the time went, for example "most of it went to getting the e2e test to drive the login screen."
