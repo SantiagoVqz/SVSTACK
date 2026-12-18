@@ -37,7 +37,9 @@ Branch from the base branch, following the repo's branch naming if it has one, o
 - **Bug:** reproduce it first, with a test or command that fails the way the user sees it.
 - **Feature:** write the smallest test of behavior a user can observe.
 
-Run the test and confirm it fails for the intended reason, not an import or setup error. Then write the code until it passes, and run the fast checks from `AGENTS.md`.
+Any edge case you already suspect gets its own test here; don't leave it for the reviewer to find.
+
+Run the tests and confirm they fail for the intended reason, not an import or setup error. Then write the code until it passes, and run the fast checks from `AGENTS.md`.
 
 When a test would need heavy setup or fakes for half the app, say so and use the closest real check from step 4 instead.
 
@@ -51,7 +53,7 @@ If the change adds or alters a command, screen, route or risky area, update `AGE
 
 ## 6. Review and open the PR
 
-Commit, then run `sv-review` on the branch. Fix the problems it proves and run it again. Show the user the packet and ask to push and open the PR. On yes, open it with `gh pr create`, using the packet as the body and ending with `Closes #[n]` when there's an issue. Never merge.
+Commit, then run `sv-review` on the branch. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix the problems it proves, test first, then ask for a lighter second round: re-run only the attacks that found problems, plus the fast checks. Show the user the packet and ask to push and open the PR. On yes, open it with `gh pr create`, using the packet as the body and ending with `Closes #[n]` when there's an issue. Never merge.
 
 ## 7. Report
 
