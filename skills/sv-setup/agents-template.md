@@ -7,6 +7,7 @@
 - Install: `[command]`
 - Dev: `[command]` (runs at [URL or port])
 - Test: `[command]`
+- One test file: `[command]`
 - Lint: `[command]`
 - Typecheck: `[command]`
 - Build: `[command]`

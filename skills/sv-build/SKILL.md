@@ -15,14 +15,14 @@ Follow the code principles in `AGENTS.md`. When one changes a decision, say whic
 
 ## 1. Restate
 
-Read the issue with `gh issue view [n] --comments`, or the user's description. Read `AGENTS.md` and `docs/agents/app-map.md` if they exist.
+Read the issue with `gh issue view [n] --json title,body,comments`, or the user's description. Read `AGENTS.md` and `docs/agents/app-map.md` if they exist.
 
 Restate in plain words:
 - **Goal:** what changes for the user.
 - **Done:** a check that passes or fails. If the issue has none, propose one.
 - **Proof:** what you'll show at the end: test output, a screenshot, a stored value, a command's output.
 
-Ask any questions now, in one round, each with a recommended answer. Don't ask what the repo can answer.
+A small choice that's easy to reverse, decide yourself and state it in the restatement, so the user can redirect it. Ask anything else now, in one round, each with a recommended answer. Don't ask what the repo can answer.
 
 ## 2. Approach
 
@@ -45,7 +45,7 @@ When a test would need heavy setup or fakes for half the app, say so and use the
 
 ## 4. Prove it in the running app
 
-Use the app map to launch the app, drive the changed flow and capture the proof. When the change is visible to a user, take a screenshot of it, before and after when it changes an existing screen. Save every file you produce in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`, so build, review and later sessions all find them in one place. If something stops you from running it, such as a service that's down, report the change as "not proven" and why. Never claim proof you didn't see.
+Use the app map to launch the app, drive the changed flow and capture the proof. When the change is visible to a user, take a screenshot of it, before and after when it changes an existing screen. Take the before shots from a separate worktree of the base branch, never by stashing, so the user's uncommitted work is never touched. Save every file you produce in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`, so build, review and later sessions all find them in one place. If something stops you from running it, such as a service that's down, report the change as "not proven" and why. Never claim proof you didn't see.
 
 ## 5. Keep the docs current
 

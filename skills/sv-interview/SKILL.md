@@ -13,7 +13,7 @@ description: Use when the user wants a feature, plan or idea questioned before i
 
 ## 1. Start from what's there
 
-The input is the user's description or an issue (`gh issue view [n] --comments`). Read `AGENTS.md`, the app map and the docs it lists, including any decision records. Look up facts in the code yourself. Use a subagent only for a search across many files when you need just the conclusion.
+The input is the user's description or an issue (`gh issue view [n] --json title,body,comments`). Read `AGENTS.md`, the app map and the docs it lists, including any decision records. Look up facts in the code yourself. Use a subagent only for a search across many files when you need just the conclusion.
 
 ## 2. Restate
 
