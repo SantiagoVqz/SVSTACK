@@ -52,7 +52,7 @@ Skills I type when I need them; no other skill calls them.
 | Tool | Does |
 |---|---|
 | **sv-issue-clerk** | Captures an idea as a GitHub issue in a minute, even mid-build: the concept, why I want it, and the code it likely touches. No interview or planning; whoever picks it up runs interview. |
-| **handoff** | When a session runs out of context mid-work: commits at a working point and notes on the issue what's done and what's left, so a fresh session picks it up. To build later. |
+| **handoff** | Saves what a fresh session needs to a dated file in the branch's artifacts folder, and gives me a prompt to paste. Never commits or posts anything. |
 
 ## Later
 
