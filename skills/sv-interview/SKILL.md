@@ -52,7 +52,7 @@ Always end with GitHub issues, so the build starts in a fresh session with only 
 
 Each issue the builder will pick up uses these headings: Goal, Behaviors, Edge cases, Done, Proof. Decisions go in the single issue or the parent. Leave out how to write the code.
 
-Show the user the exact text and create or update the issues only after they say yes.
+Show the user the exact text and create or update the issues only after they say yes. If the starting issue has the `idea` label, remove it, since the issue is now planned.
 
 ## 7. Report
 
