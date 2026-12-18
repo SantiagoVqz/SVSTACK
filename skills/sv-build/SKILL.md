@@ -45,7 +45,7 @@ When a test would need heavy setup or fakes for half the app, say so and use the
 
 ## 4. Prove it in the running app
 
-Use the app map to launch the app, drive the changed flow and capture the proof. If something stops you from running it, such as a service that's down, report the change as "not proven" and why. Never claim proof you didn't see.
+Use the app map to launch the app, drive the changed flow and capture the proof. When the change is visible to a user, take a screenshot of it, before and after when it changes an existing screen. Keep the path of every file you produce, so review can list it under Artifacts. If something stops you from running it, such as a service that's down, report the change as "not proven" and why. Never claim proof you didn't see.
 
 ## 5. Keep the docs current
 

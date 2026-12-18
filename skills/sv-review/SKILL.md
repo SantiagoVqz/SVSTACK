@@ -23,7 +23,7 @@ Run steps 2 to 5 in a subagent that gets only the diff, the goal, `AGENTS.md` an
 
 ## 3. Re-run the proof
 
-Run the fast checks from `AGENTS.md`, then the proof the goal names, driving the app through the app map. Record each command and its result. Anything that couldn't run is listed as not re-run, with the reason.
+Run the fast checks from `AGENTS.md`, then the proof the goal names, driving the app through the app map. Record each command and its result. Anything that couldn't run is listed as not re-run, with the reason. Collect every file that shows the result, from the build or your own runs, for the Artifacts section.
 
 ## 4. Try to break it
 
@@ -43,6 +43,9 @@ Attack the changed behavior and each edge case in the goal with real runs. A pro
 ## Proof
 - `[command]`: [result]
 - Not re-run: [what, and why]
+
+## Artifacts
+- [Screenshot, PDF, video or other file]: `[absolute path]`
 
 ## Look closely at
 - `[file:line]`: [why it deserves a careful look]
