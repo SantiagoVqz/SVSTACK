@@ -45,7 +45,7 @@ Wait for the user's answer, and apply only the numbers they approve.
 ## 5. Apply and prove
 
 - **Repo change:** make it in the current repo and leave it uncommitted, for the user to review.
-- **New check:** run it against the original mistake and confirm it fails for that reason, then against the current code and confirm it passes. Recreate the mistake in a temporary worktree, never in the user's working tree. Drop a check that doesn't catch the mistake, and say so.
+- **New check:** run it against the original mistake and confirm it fails for that reason, then against the current code and confirm it passes. Recreate the mistake in a temporary worktree, never in the user's working tree. Remove the worktree you created when done. Drop a check that doesn't catch the mistake, and say so.
 - **Skill edit:** find the skills repo by following this skill's installed link, with `readlink ~/.agents/skills/sv-reflect` or `readlink ~/.claude/skills/sv-reflect`. Edit the skill there and commit only that edit in that repo. Don't push. That repo may be public, so keep the names, code and data of the current project out of the edit and the commit message.
 
 ## 6. Report

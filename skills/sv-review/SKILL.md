@@ -17,7 +17,7 @@ Run steps 2 to 5 in a subagent that gets only the diff, the goal, `AGENTS.md` an
 
 ## 2. Gather the change and its goal
 
-- **PR:** `gh pr view [n]` and `gh pr diff [n]`. To run it, check it out in a separate worktree so the user's own work isn't touched.
+- **PR:** `gh pr view [n]` and `gh pr diff [n]`. To run it, check it out in a separate worktree so the user's own work isn't touched. Remove the worktree you created when done.
 - **Branch:** the diff against the base branch.
 - **Goal:** the linked issue, the PR description, or the restatement from `sv-build`. With no stated goal, infer one from the diff and say it was inferred.
 
