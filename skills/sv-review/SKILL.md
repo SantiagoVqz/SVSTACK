@@ -23,11 +23,11 @@ Run steps 2 to 5 in a subagent that gets only the diff, the goal, `AGENTS.md` an
 
 ## 3. Re-run the proof
 
-Run the fast checks from `AGENTS.md`, then the proof the goal names, driving the app through the app map. Record each command and its result. Anything that couldn't run is listed as not re-run, with the reason. Files that show the result live in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Save your own there too.
+Run the fast checks from `AGENTS.md`, then the proof the goal names, driving the app through the app map. Record each command and its result. Anything that couldn't run is listed as not re-run, with the reason. Files that show the result live in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Keep your own files in a temporary folder. Add one to `review/` in the artifacts folder only if it shows a problem.
 
 ## 4. Try to break it
 
-Attack the changed behavior and each edge case in the goal with real runs. A problem stays in the packet only when a run shows it breaking the goal. Drop suspicions you can't show; list them in one line under "Couldn't prove" if they seem worth a look.
+Attack the changed behavior and each edge case in the goal with real runs. Before testing anything that contacts real people or services, block it in the browser, and confirm the block works before the first click. A problem stays in the packet only when a run shows it breaking the goal. Drop suspicions you can't show; list them in one line under "Couldn't prove" if they seem worth a look.
 
 ## 5. Read the diff
 
@@ -37,16 +37,15 @@ Attack the changed behavior and each edge case in the goal with real runs. A pro
 ## 6. Write the packet
 
 ```markdown
+## Open first
+[One link to the file to look at first. Explain any report in a few words.]
+
 ## Summary
 [One minute: what changed, for whom, and how it's done.]
 
 ## Proof
 - `[command]`: [result]
 - Not re-run: [what, and why]
-
-## Artifacts
-Folder: `/tmp/sv-artifacts/[repo]-[branch]/`
-- `[file name]`: [what it shows]
 
 ## Look closely at
 - `[file:line]`: [why it deserves a careful look]

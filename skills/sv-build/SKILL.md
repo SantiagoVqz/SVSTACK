@@ -45,7 +45,11 @@ When a test would need heavy setup or fakes for half the app, say so and use the
 
 ## 4. Prove it in the running app
 
-Use the app map to launch the app, drive the changed flow and capture the proof. When the change is visible to a user, take a screenshot of it, before and after when it changes an existing screen. Take the before shots from a separate worktree of the base branch, never by stashing, so the user's uncommitted work is never touched. Remove the worktree you created when done. Save every file you produce in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`, so build, review and later sessions all find them in one place. If something stops you from running it, such as a service that's down, report the change as "not proven" and why. Never claim proof you didn't see.
+Use the app map to launch the app, drive the changed flow and capture the proof. Before testing anything that contacts real people or services, block it in the browser, and confirm the block works before the first click. When the change is visible to a user, take a screenshot of it, before and after when it changes an existing screen. Take the before shots from a separate worktree of the base branch, never by stashing, so the user's uncommitted work is never touched. Remove the worktree you created when done.
+
+Deliver only what the user will open, in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Put the thing to look at first at the top level; for a page or prototype, that's an HTML file that opens without a server. Sort the rest into folders such as `screenshots/` (one per screen and device) and `reports/`. Keep test shots, raw data and scripts in a temporary folder.
+
+If something stops you from running it, such as a service that's down, report the change as "not proven" and why. Never claim proof you didn't see.
 
 ## 5. Keep the docs current
 
