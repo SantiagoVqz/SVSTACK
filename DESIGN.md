@@ -42,8 +42,8 @@ Left out on purpose: lifecycle textbooks, multi-model panels, overnight runs, ti
 | **interview** | Settles a feature's purpose before building. | Starts from an idea or an issue. Walks the design tree: rounds of questions with recommended answers, following each answer's follow-ups until no branch is open. Settles what can be tried with a throwaway prototype. Offers an ADR only for decisions that are hard to reverse or surprising. Always ends with GitHub issues, so the build starts in a fresh session: one issue if the feature fits one build session, otherwise a parent issue with sub-issues, each sized to one fresh session (goal, done, proof; not the how). |
 | **build** | Builds one piece of work while I'm present. | States goal, done check and proof. Tests first, verifies in the running app using the app map. Keeps the agent docs current. Ends by running review. Later becomes a hub that picks a building style (TDD, prototype-first, …), each its own skill; TDD stays inside until a second style exists. |
 | **review** | Makes any change cheap to review: my agent's work or a teammate's PR. | A fresh agent re-runs the proof, checks the diff against the code principles, and returns a review packet: one-minute summary, proof, the few spots worth a careful look, and only problems it can show failing. |
-| **reflect** | Improves the set from real use. | Turns "that took too long" or a repeated mistake into a check or a skill edit I approve. |
-| **write-skill** | Creates or changes a skill. | I approve the skill card; it writes the rest; I judge it by using it. |
+| **reflect** | Turns something that went wrong, or took too long, into a change that stops it from happening again. Runs only when I type it. | Finds the lessons in a session, handoff or PR, and checks past review packets for repeats. Picks the strongest fix: a lint rule or type, then a test, then the agent docs, then a skill edit. A check needs the mistake twice; a skill edit needs it to be likely in most repos. I approve each change, and each new check is shown failing on the original mistake. |
+| **write-skill** | Creates or changes a skill. Runs only when I type it. | I approve the skill card; it writes the rest, installs it and updates this file; I judge it by using it. |
 
 ## Tools I run myself
 
@@ -53,6 +53,10 @@ Skills I type when I need them; no other skill calls them.
 |---|---|
 | **sv-issue-clerk** | Captures an idea as a GitHub issue in a minute, even mid-build: the concept, why I want it, and the code it likely touches. No interview or planning; whoever picks it up runs interview. |
 | **handoff** | Saves what a fresh session needs to a dated file in the branch's artifacts folder, and gives me a prompt to paste. Never commits or posts anything. |
+
+## Install
+
+`./install.sh` links every skill into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex). Run it on a new computer, or after adding a skill.
 
 ## Later
 
