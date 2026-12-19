@@ -48,11 +48,13 @@ When a decision is hard to reverse or would surprise someone later, offer a shor
 Always end with GitHub issues, so the build starts in a fresh session with only the issue.
 
 - **Fits one build session:** one issue. If the interview started from an issue, update that one.
-- **Doesn't fit:** a parent issue with the purpose and decisions, and sub-issues in build order, each sized to one fresh session and linked to the parent.
+- **Doesn't fit:** a parent issue with the purpose and decisions, and sub-issues in build order, each sized to one fresh session and linked to the parent with `--parent [n]`.
+
+When a sub-issue can't start until another is finished, set that on GitHub with `--blocked-by [n]` (`gh issue edit [n] --add-blocked-by [n]` for an existing issue), not only in the text. Link only real dependencies, so sub-issues that can be built in any order stay free. A wait on something that isn't an issue, such as a client's answer, goes in the issue's text.
 
 Each issue the builder will pick up uses these headings: Goal, Behaviors, Edge cases, Done, Proof. Decisions go in the single issue or the parent. Leave out how to write the code.
 
-Show the user the exact text and create or update the issues only after they say yes. If the starting issue has the `idea` label, remove it, since the issue is now planned.
+Show the user the exact text and what blocks what, and create or update the issues only after they say yes. If the starting issue has the `idea` label, remove it, since the issue is now planned.
 
 ## 7. Report
 

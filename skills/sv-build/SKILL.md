@@ -9,13 +9,13 @@ description: Use when the user asks to build, implement or fix something while t
 - **How:** restates the goal, writes a failing test, then the code, proves it in the running app, runs review, and opens the PR.
 - **When:** the user has an issue, feature or bug to build and is there to answer questions.
 - **Settings:** test first: on. Wait for a yes before coding: only when the approach touches a risky area.
-- **Reports:** the review packet, plus one line on where the time went.
+- **Reports:** the review packet, whether merging closes the issue, and one line on where the time went.
 
 Follow the code principles in `AGENTS.md`. When one changes a decision, say which one and what it changed.
 
 ## 1. Restate
 
-Read the issue with `gh issue view [n] --json title,body,comments`, or the user's description. Read `AGENTS.md` and `docs/agents/app-map.md` if they exist.
+Read the issue with `gh issue view [n] --json title,body,comments,blockedBy`, or the user's description. If an open issue blocks it, or its text says it's waiting on something, say so and ask before starting. Read `AGENTS.md` and `docs/agents/app-map.md` if they exist.
 
 Restate in plain words:
 - **Goal:** what changes for the user.
@@ -53,8 +53,14 @@ If the change adds or alters a command, screen, route or risky area, update `AGE
 
 ## 6. Review and open the PR
 
-Commit, then run `sv-review` on the branch. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix the problems it proves, test first, then ask for a lighter second round: re-run only the attacks that found problems, plus the fast checks. Show the user the packet and ask to push and open the PR. On yes, open it with `gh pr create`, using the packet as the body and ending with `Closes #[n]` when there's an issue. Never merge.
+Commit, then run `sv-review` on the branch. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix the problems it proves, test first, then ask for a lighter second round: re-run only the attacks that found problems, plus the fast checks. Show the user the packet and ask to push and open the PR. On yes, open it with `gh pr create`, using the packet as the body. Never merge.
+
+When there's an issue, the PR's last line decides what merging does to it:
+- **All of Done is met:** `Closes #[n]`, so merging closes the issue. If it's the last open sub-issue and the parent has nothing else left, add `Closes #[parent]`.
+- **Part of Done is missing:** say what's missing before asking to open the PR, and let the user choose: finish it now, or open the PR with `Part of #[n]` and comment on the issue with what's left.
+
+After opening a PR that should close an issue, check the link with `gh pr view [pr] --json closingIssuesReferences`. GitHub only closes issues when the PR merges into the default branch, so if the base is another branch, tell the user the issue will need closing by hand.
 
 ## 7. Report
 
-The review packet, then one line on where the time went, for example "most of it went to getting the e2e test to drive the login screen."
+The review packet, whether merging closes the issue, then one line on where the time went, for example "most of it went to getting the e2e test to drive the login screen."
