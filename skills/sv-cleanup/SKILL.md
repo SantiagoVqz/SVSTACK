@@ -8,12 +8,12 @@ disable-model-invocation: true
 # Cleanup
 
 - **Does:** removes what finished work left behind: local and remote branches, worktrees, and any containers, databases and files created for them.
-- **How:** finds branches whose PR is merged, matches each one to its leftovers, and shows one list with sizes. Deletes after a yes, then checks that everything is gone.
+- **How:** finds branches whose PR is merged, matches each one to its leftovers, and shows one list with sizes. Deletes the finished work without asking, then checks that everything is gone.
 - **When:** only when the user types it, for the whole current repo or for the one branch, issue or PR they name.
-- **Settings:** asks once, before deleting anything. Never forces past a failed check.
+- **Settings:** never asks before deleting finished work. Never forces past a failed check, and leaves anything unclear for the user to pick.
 - **Reports:** what was removed, the space freed, and what was kept and why.
 
-Change nothing before the yes in step 4, except fetching. If `gh` or the remote can't be reached, stop: without them you can't tell what's finished.
+Change nothing before the list in step 4 is shown, except fetching. If `gh` or the remote can't be reached, stop: without them you can't tell what's finished.
 
 ## 1. Find the finished branches
 
@@ -54,21 +54,21 @@ Anything without clear evidence stays, and is listed as "not matched". That incl
 
 Never touch the main development database, its container or its volume.
 
-## 4. Show the list and ask
+## 4. Show the list
 
 One numbered list, grouped by branch, with the size of each item:
 
 - **To delete:** finished branches, local and remote, and their leftovers. Mark every database and volume "data is lost", by exact name.
-- **Your pick:** deleted only if the user gives its number.
+- **Your pick:** not deleted in this run. The user can reply with its number afterwards.
 - **Kept:** each with its reason.
 
 Add the size of shared Docker leftovers from `docker system df` for information. Don't clear them: other projects may use them.
 
-Wait for the answer. A plain yes covers only "To delete". If nothing is left to delete, say so and stop.
+Then go straight to step 5 with everything under "To delete": typing the command was the approval, so don't ask for a yes. If nothing is there, say so, show the rest of the list and stop.
 
 ## 5. Delete
 
-Repeat the checks from step 2 for each branch first, since things may have changed while waiting. Then, one branch at a time, in this order, so a failure leaves the code recoverable:
+Delete only what's under "To delete", or the numbers the user picked after the report. Repeat the checks from step 2 for each item first, since things may have changed. Then, one branch at a time, in this order, so a failure leaves the code recoverable:
 
 1. Stop its processes.
 2. Remove its containers, then its databases, volumes, networks and images, each by the name on the list. Never use a `prune` command, or `docker compose down`, which can reach things that aren't on the list.
@@ -88,3 +88,4 @@ List the branches, worktrees, Docker items, databases and folders again, and con
 - **Removed:** by branch, with the commit each branch was at, so it can be restored.
 - **Space freed:** the difference in free disk space before and after. Docker's share separately, since Docker on a Mac may give it back later.
 - **Kept or failed:** each with its reason.
+- **Your pick:** the numbered items again, if any, saying a reply with the numbers deletes them. Don't open a question for it.
