@@ -54,7 +54,7 @@ Use the app map to launch the app, drive the changed flow and capture the proof.
 - **Screenshots:** when the change is visible to a user, take one of it, before and after when it changes an existing screen. Take them last, once the code works, and save them straight to a file. Use JPEG for layout, PNG for fine detail such as text, thin borders or exact colour.
 - **Before shots:** take them from a separate worktree of the base branch, never by stashing, so the user's uncommitted work is never touched. Remove the worktree you created when done.
 
-Deliver only what the user will open, in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Put the thing to look at first at the top level; for a page or prototype, that's an HTML file that opens without a server. Sort the rest into folders such as `screenshots/` (one per screen and device) and `reports/`. Keep test shots, raw data and scripts in a temporary folder.
+Deliver only what the user will open, in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Put the thing to look at first at the top level; for a page or prototype, that's an HTML file that opens without a server. Sort the rest into folders such as `screenshots/` (one per screen and device) and `reports/`. Everything else you create outside the repo, such as test shots, logs, raw data and scripts, goes in `scratch/` inside that same folder, never loose in `/tmp`, so `sv-cleanup` can find it.
 
 If something stops you from running it, such as a service that's down, report the change as "not proven" and why. Never claim proof you didn't see.
 

@@ -53,7 +53,8 @@ Skills I type when I need them; no other skill calls them.
 |---|---|
 | **sv-issue-clerk** | Captures an idea as a GitHub issue in a minute, even mid-build: the concept, why I want it, and the code it likely touches. No interview or planning; whoever picks it up runs interview. |
 | **handoff** | Saves what a fresh session needs to a dated file in the branch's artifacts folder, and gives me a prompt to paste. Never commits or posts anything. |
-| **cleanup** | Removes what finished work left behind: local and remote branches, worktrees, and the containers, databases and files created for them. Shows one list with sizes, then deletes the finished work without asking. Keeps anything unmerged, unsaved, in use or shared. |
+| **sv-check-issue** | Tells me whether an issue is still worth doing, before I plan or build it. Compares it with today's code, later commits, PRs and similar issues, and tries to reproduce a bug. Read-only; updates or closes the issue only after I approve the text. |
+| **cleanup** | Removes everything a finished piece of work left behind: local and remote branches, worktrees, containers, databases, and every temporary file from its ticket, branch or conversation. Finished means the PR is merged and the issue is closed. Covers this conversation's work unless I name another, or `all` for the repo. Shows one list with sizes, then deletes the finished work without asking. Keeps anything unmerged, unsaved, in use or shared. |
 
 ## Install
 

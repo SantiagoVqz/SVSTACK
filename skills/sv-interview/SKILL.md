@@ -32,7 +32,7 @@ When an answer conflicts with the code, the docs or an earlier answer, say so on
 
 ## 4. Try instead of asking
 
-When a question can be answered by trying something in minutes, such as a layout, how a generated file looks, or which approach is faster, build two or three rough versions in `/tmp/sv-prototypes/[repo]-[topic]/`:
+When a question can be answered by trying something in minutes, such as a layout, how a generated file looks, or which approach is faster, build two or three rough versions in `/tmp/sv-prototypes/[repo]-[issue]-[topic]/`, leaving out the issue number if there isn't one yet:
 - **Screens:** HTML pages to open in the browser.
 - **Generated files:** samples from the real generator.
 - **Approach or speed:** a small script that runs each option and shows the results.
@@ -54,7 +54,7 @@ When a sub-issue can't start until another is finished, set that on GitHub with 
 
 Each issue the builder will pick up uses these headings: Goal, Behaviors, Edge cases, Done, Proof. Decisions go in the single issue or the parent. Leave out how to write the code.
 
-Show the user the exact text and what blocks what, and create or update the issues only after they say yes. If the starting issue has the `idea` label, remove it, since the issue is now planned.
+Show the user the exact text and what blocks what, and create or update the issues only after they say yes. If prototypes were made before there was an issue, add its number to their folder name now (the parent's, if there are sub-issues), so `sv-cleanup` can find them. If the starting issue has the `idea` label, remove it, since the issue is now planned.
 
 ## 7. Report
 

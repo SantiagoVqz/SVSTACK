@@ -30,7 +30,7 @@ Run the fast checks from `AGENTS.md`, then the proof the goal names, driving the
 - **Text before images:** check page text, structure or stored values first. Look at an image only when the question is visual, since each one you open is sent again on every later step.
 - **"Proof it works" lines:** when the app fails one in the app map, the app is wrong, unless the goal changes that behavior. A diff that edits one to match a broken app is a problem.
 
-Files that show the result live in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Keep your own files in a temporary folder. Add one to `review/` in the artifacts folder only if it shows a problem.
+Files that show the result live in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Keep your own files in `scratch/` inside that folder, never loose in `/tmp`, so `sv-cleanup` can find them. Add one to `review/` only if it shows a problem.
 
 ## 4. Try to break it
 
