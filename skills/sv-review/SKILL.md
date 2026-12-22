@@ -23,7 +23,14 @@ Run steps 2 to 5 in a subagent that gets only the diff, the goal, `AGENTS.md` an
 
 ## 3. Re-run the proof
 
-Run the fast checks from `AGENTS.md`, then the proof the goal names, driving the app through the app map. Record each command and its result. Anything that couldn't run is listed as not re-run, with the reason. Files that show the result live in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Keep your own files in a temporary folder. Add one to `review/` in the artifacts folder only if it shows a problem.
+Run the fast checks from `AGENTS.md`, then the proof the goal names, driving the app through the app map. Record each command, its result and the commit it ran on. Anything that couldn't run is listed as not re-run, with the reason.
+
+- **Right app:** before driving it, confirm the running server is the one for the code under review: it runs from that folder, on the port you're opening, with its migrations applied.
+- **Errors:** on every page you drive, record console errors and failed requests (4xx and 5xx).
+- **Text before images:** check page text, structure or stored values first. Look at an image only when the question is visual, since each one you open is sent again on every later step.
+- **"Proof it works" lines:** when the app fails one in the app map, the app is wrong, unless the goal changes that behavior. A diff that edits one to match a broken app is a problem.
+
+Files that show the result live in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Keep your own files in a temporary folder. Add one to `review/` in the artifacts folder only if it shows a problem.
 
 ## 4. Try to break it
 
@@ -38,13 +45,14 @@ Attack the changed behavior and each edge case in the goal with real runs. Befor
 
 ```markdown
 ## Open first
-[One link to the file to look at first. Explain any report in a few words.]
+[The one screenshot or file to look at first. Explain any report in a few words.]
 
 ## Summary
 [One minute: what changed, for whom, and how it's done.]
 
 ## Proof
-- `[command]`: [result]
+- `[command]` at `[short commit]`: [result]
+- Console errors and failed requests at `[short commit]`: [none, or each one]
 - Not re-run: [what, and why]
 
 ## Look closely at
@@ -60,8 +68,8 @@ Attack the changed behavior and each edge case in the goal with real runs. Befor
 [N files, +X/-Y lines, not counting tests and generated files]
 ```
 
-Leave out an empty section, except Problems, which says "None proven".
+Leave out an empty section, except Problems, which says "None proven". Leave out the console line when no page was driven. A line that wasn't re-run after a fix keeps its older commit, so the reader can see it.
 
 ## 7. Deliver it
 
-From `sv-build`, return the packet to the build. For a teammate's PR, show the user the packet and post it as a PR comment with `gh pr comment` only after they say yes. Never approve, request changes or merge.
+From `sv-build`, return the packet to the build. For a teammate's PR, show the user the packet and post it as a PR comment with `gh pr comment` only after they say yes. Teammates can't open files on this computer, so embed any screenshot that shows a problem and upload it with `--attach [file]`. Never approve, request changes or merge.

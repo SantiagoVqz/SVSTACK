@@ -29,7 +29,7 @@ Look things up yourself; ask the user only what the repo can't answer.
 
 ## 3. Ask once
 
-One round of numbered questions, only about gaps and guesses. Give each a recommended answer, so "yes" accepts it. Typical gaps: a test user's login, a required env var, which test suite is fast, a risky area the code doesn't show.
+One round of numbered questions, only about gaps and guesses. Give each a recommended answer, so "yes" accepts it. Typical gaps: which env var holds a test user's login (never ask for the login itself), a required env var, which test suite is fast, a risky area the code doesn't show.
 
 ## 4. Write the docs
 

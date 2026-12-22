@@ -4,7 +4,8 @@
 
 - Start: `[command]`, then open [URL]
 - Needs: [env vars, seed command, services such as a database]
-- Test user: [login, or how to create one]
+- Check it's the right app: [how to confirm the running server is this branch's: its folder, its port, and the command that shows its migrations are current]
+- Test user: [the env var that holds the login, or how to create one; never the login itself]. Read it inside the script that drives the app, so the value never shows in a command or its output.
 
 ## Drive
 

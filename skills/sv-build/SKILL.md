@@ -45,7 +45,14 @@ When a test would need heavy setup or fakes for half the app, say so and use the
 
 ## 4. Prove it in the running app
 
-Use the app map to launch the app, drive the changed flow and capture the proof. Before testing anything that contacts real people or services, block it in the browser, and confirm the block works before the first click. When the change is visible to a user, take a screenshot of it, before and after when it changes an existing screen. Take the before shots from a separate worktree of the base branch, never by stashing, so the user's uncommitted work is never touched. Remove the worktree you created when done.
+Use the app map to launch the app, drive the changed flow and capture the proof.
+
+- **Right app:** before driving it, confirm the running server is this branch's: it runs from this folder, on the port you're opening, with this branch's migrations applied. Another worktree's server can look the same.
+- **Real contacts:** before testing anything that contacts real people or services, block it in the browser, and confirm the block works before the first click.
+- **Errors:** on every page you drive, record console errors and failed requests (4xx and 5xx). A page can look right and still be broken, so an error the change causes means it isn't proven.
+- **Text before images:** check page text, structure or stored values first. Look at an image only when the question is visual, such as spacing or overlap, since each one you open is sent again on every later step.
+- **Screenshots:** when the change is visible to a user, take one of it, before and after when it changes an existing screen. Take them last, once the code works, and save them straight to a file. Use JPEG for layout, PNG for fine detail such as text, thin borders or exact colour.
+- **Before shots:** take them from a separate worktree of the base branch, never by stashing, so the user's uncommitted work is never touched. Remove the worktree you created when done.
 
 Deliver only what the user will open, in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Put the thing to look at first at the top level; for a page or prototype, that's an HTML file that opens without a server. Sort the rest into folders such as `screenshots/` (one per screen and device) and `reports/`. Keep test shots, raw data and scripts in a temporary folder.
 
@@ -55,9 +62,17 @@ If something stops you from running it, such as a service that's down, report th
 
 If the change adds or alters a command, screen, route or risky area, update `AGENTS.md` or the app map in the same commit.
 
+When the app fails a "Proof it works" line in the app map, the app is wrong. Fix it if this change broke it; otherwise report it. Change the line only when the goal changes that behavior, never to match what the app happens to do.
+
 ## 6. Review and open the PR
 
-Commit, then run `sv-review` on the branch. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix the problems it proves, test first, then ask for a lighter second round: re-run only the attacks that found problems, plus the fast checks. Show the user the packet and ask to push and open the PR. On yes, open it with `gh pr create`, using the packet as the body. Never merge.
+Commit, then run `sv-review` on the branch. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix the problems it proves, test first, commit, and retake the screenshots of any screen the fixes touched. Then ask for a lighter second round: re-run only the attacks that found problems, plus the fast checks.
+
+Save the packet as `packet.md` in the artifacts folder. Under Proof, embed the screenshots that show the change, each with the commit whose code it shows: `![what it shows, at abc1234](screenshots/[name].png)`. Teammates can't open files on this computer, so if the file to open first is a local page, embed a screenshot of it instead.
+
+Show the user the packet and the images it will upload, and ask to push and open the PR. If the repo is public, say that anyone will see them. Never upload an image that shows a password, a key or a real person's data; retake it with test data.
+
+On yes, run `gh pr create --title "[title]" --body-file [artifacts folder]/packet.md` with one `--attach [file]` per image. GitHub stores the images outside the repo, so never commit them. If this `gh` has no `--attach`, say it needs updating and take the images out of the body. If an upload fails, the PR still opens, so don't run the command again. Check that the PR body shows no local paths. Never merge.
 
 When there's an issue, the PR's last line decides what merging does to it:
 - **All of Done is met:** `Closes #[n]`, so merging closes the issue. If it's the last open sub-issue and the parent has nothing else left, add `Closes #[parent]`.

@@ -39,4 +39,4 @@ Stop and ask before changing these:
 
 ## Keeping these docs current
 
-A change that adds or alters a command, screen, route or risky area updates this file or the app map in the same commit. If you find a doc wrong while working, fix it in the same change.
+A change that adds or alters a command, screen, route or risky area updates this file or the app map in the same commit. If you find a doc wrong while working, fix it in the same change, except a "Proof it works" line: when the app fails one, the app is wrong.

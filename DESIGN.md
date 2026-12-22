@@ -40,7 +40,7 @@ Left out on purpose: lifecycle textbooks, multi-model panels, overnight runs, ti
 |---|---|---|
 | **setup** | Makes a repo easy for any agent to work in. Run once per repo. | Reads the repo and writes the agent docs: commands, app map, risky areas. Asks only about what it can't find. |
 | **interview** | Settles a feature's purpose before building. | Starts from an idea or an issue. Walks the design tree: rounds of questions with recommended answers, following each answer's follow-ups until no branch is open. Settles what can be tried with a throwaway prototype. Offers an ADR only for decisions that are hard to reverse or surprising. Always ends with GitHub issues, so the build starts in a fresh session: one issue if the feature fits one build session, otherwise a parent issue with sub-issues, each sized to one fresh session (goal, done, proof; not the how). |
-| **build** | Builds one piece of work while I'm present. | States goal, done check and proof. Tests first, verifies in the running app using the app map. Keeps the agent docs current. Ends by running review. Later becomes a hub that picks a building style (TDD, prototype-first, …), each its own skill; TDD stays inside until a second style exists. |
+| **build** | Builds one piece of work while I'm present. | States goal, done check and proof. Tests first, verifies in the running app using the app map. Keeps the agent docs current. Ends by running review and opening the PR, with its screenshots stored by GitHub and not in the repo. Later becomes a hub that picks a building style (TDD, prototype-first, …), each its own skill; TDD stays inside until a second style exists. |
 | **review** | Makes any change cheap to review: my agent's work or a teammate's PR. | A fresh agent re-runs the proof, checks the diff against the code principles, and returns a review packet: one-minute summary, proof, the few spots worth a careful look, and only problems it can show failing. |
 | **reflect** | Turns something that went wrong, or took too long, into a change that stops it from happening again. Runs only when I type it. | Finds the lessons in a session, handoff or PR, and checks past review packets for repeats. Picks the strongest fix: a lint rule or type, then a test, then the agent docs, then a skill edit. A check needs the mistake twice; a skill edit needs it to be likely in most repos. I approve each change, and each new check is shown failing on the original mistake. |
 | **write-skill** | Creates or changes a skill. Runs only when I type it. | I approve the skill card; it writes the rest, installs it and updates this file; I judge it by using it. |
@@ -81,7 +81,7 @@ The code every skill writes or reviews follows these. Setup adds them to each re
 
 Setup runs once. After that:
 - A change that adds or alters a screen, route, command or risky area updates the agent docs in the same commit.
-- An agent that finds a doc wrong while working fixes it in the same change.
+- An agent that finds a doc wrong while working fixes it in the same change. The exception is a "Proof it works" line: when the app fails one, the app is wrong.
 
 ## Skill card
 
