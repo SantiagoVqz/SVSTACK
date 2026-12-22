@@ -66,7 +66,7 @@ When the app fails a "Proof it works" line in the app map, the app is wrong. Fix
 
 ## 6. Review and open the PR
 
-Commit, then run `sv-review` on the branch. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix the problems it proves, test first, commit, and retake the screenshots of any screen the fixes touched. Then ask for a lighter second round: re-run only the attacks that found problems, plus the fast checks.
+Commit, then run `sv-review` on the branch. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix the problems it proves, test first, commit, and retake the screenshots of any screen the fixes touched. Then ask for a lighter second round: re-run only the attacks that found problems, plus the fast checks. If an attack waits on a clock, such as a code expiring, don't repeat the wait after a fix: fake the same response in a test. Don't edit or build in a folder that a live run is using.
 
 Save the packet as `packet.md` in the artifacts folder. Under Proof, embed the screenshots that show the change, each with the commit whose code it shows: `![what it shows, at abc1234](screenshots/[name].png)`. Teammates can't open files on this computer, so if the file to open first is a local page, embed a screenshot of it instead.
 

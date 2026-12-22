@@ -34,7 +34,7 @@ Files that show the result live in `/tmp/sv-artifacts/[repo]-[branch]/`, with an
 
 ## 4. Try to break it
 
-Attack the changed behavior and each edge case in the goal with real runs. Before testing anything that contacts real people or services, block it in the browser, and confirm the block works before the first click. A problem stays in the packet only when a run shows it breaking the goal. Drop suspicions you can't show; list them in one line under "Couldn't prove" if they seem worth a look.
+Attack the changed behavior and each edge case in the goal with real runs. Before testing anything that contacts real people or services, block it in the browser, and confirm the block works before the first click. Start any attack that waits on a clock first, and do the other checks while it runs. A problem stays in the packet only when a run shows it breaking the goal. Drop suspicions you can't show; list them in one line under "Couldn't prove" if they seem worth a look.
 
 ## 5. Read the diff
 
