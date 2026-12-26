@@ -5,7 +5,7 @@ Skills for my work as a software developer, usable in any agent (Claude Code, Co
 ## Goals
 
 1. **Understand the work and the skills.** I can open any skill and know what it does in 30 seconds, and every reply says what shaped its decisions.
-2. **Builds go smoothly and quickly, with me present.** Not an away-from-keyboard process.
+2. **Builds go smoothly and quickly, with me present.** Attended is the default. Unattended is a setting for a bot that runs with no human to answer.
 3. **Planning clarifies purpose, without planning the "how" for others.** Whoever builds a piece decides how.
 4. **The project stays consistent over time.**
 5. **Efficient, and each skill works on its own.** Not small for its own sake. Development never depends on the skills.
@@ -32,17 +32,17 @@ Skills for my work as a software developer, usable in any agent (Claude Code, Co
 | 7 | Small PRs with a one-minute briefing | PSTACK |
 | 7 | Review comments that repeat become checks | PSTACK, Matt |
 
-Left out on purpose: lifecycle textbooks, multi-model panels, overnight runs, ticket graphs, scripts and hooks everywhere. Add one only when a goal needs it.
+Left out on purpose: lifecycle textbooks, multi-model panels, ticket graphs, scripts and hooks everywhere. Add one only when a goal needs it.
 
 ## Skills
 
 | Skill | Does | How |
 |---|---|---|
-| **setup** | Makes a repo easy for any agent to work in. Run once per repo. | Reads the repo and writes the agent docs: commands, app map, risky areas. Asks only about what it can't find. |
+| **setup** | Makes a repo easy for any agent to work in. Run once per repo. | Reads the repo and writes the agent docs: commands, app map, risky areas, skills repo URL. Asks only about what it can't find. |
 | **interview** | Settles a feature's purpose before building. | Starts from an idea or an issue. Walks the design tree: rounds of questions with recommended answers, following each answer's follow-ups until no branch is open. Settles what can be tried with a throwaway prototype. Offers an ADR only for decisions that are hard to reverse or surprising. Always ends with GitHub issues, so the build starts in a fresh session: one issue if the feature fits one build session, otherwise a parent issue with sub-issues, each sized to one fresh session (goal, done, proof; not the how). |
-| **build** | Builds one piece of work while I'm present. | States goal, done check and proof. Tests first, verifies in the running app using the app map. Keeps the agent docs current. Ends by running review and opening the PR, with its screenshots stored by GitHub and not in the repo. Later becomes a hub that picks a building style (TDD, prototype-first, …), each its own skill; TDD stays inside until a second style exists. |
+| **build** | Builds one piece of work while I'm present, or unattended when a bot runs it. | States goal, done check and proof. Tests first, verifies in the running app using the app map. Keeps the agent docs current. Ends by running review and opening the PR, with its screenshots stored by GitHub and not in the repo. Unattended decides reversible choices, stops on a risky area, and opens the PR once review is clean; it never merges. Later becomes a hub that picks a building style (TDD, prototype-first, …), each its own skill; TDD stays inside until a second style exists. |
 | **review** | Makes any change cheap to review: my agent's work or a teammate's PR. | A fresh agent re-runs the proof, checks the diff against the code principles, and returns a review packet: one-minute summary, proof, the few spots worth a careful look, and only problems it can show failing. |
-| **reflect** | Turns something that went wrong, or took too long, into a change that stops it from happening again. Runs only when I type it. | Finds the lessons in a session, handoff or PR, and checks past review packets for repeats. Picks the strongest fix: a lint rule or type, then a test, then the agent docs, then a skill edit. A check needs the mistake twice; a skill edit needs it to be likely in most repos. I approve each change, and each new check is shown failing on the original mistake. |
+| **reflect** | Turns something that went wrong, or took too long, into a change that stops it from happening again. Runs only when I type it. | Finds the lessons in a session, handoff or PR, and checks past review packets for repeats. Picks the strongest fix: a lint rule or type, then a test, then the agent docs, then a skill edit. A check needs the mistake twice; a skill edit needs it to be likely in most repos. I approve each change, and each new check is shown failing on the original mistake. On a laptop it finds the skills repo with `readlink` and leaves repo changes uncommitted. In a cloud agent it takes the skills repo URL from the project docs or an argument, opens one PR on the project repo for checks, lint, tests and docs, and one PR on the skills repo for skill edits. |
 | **write-skill** | Creates or changes a skill. Runs only when I type it. | I approve the skill card; it writes the rest, installs it and updates this file; I judge it by using it. |
 
 ## Tools I run myself
@@ -58,7 +58,29 @@ Skills I type when I need them; no other skill calls them.
 
 ## Install
 
-`./install.sh` links every skill into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex). Run it on a new computer, or after adding a skill.
+`./install.sh` links every skill into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex). Cursor also loads those two user folders: `~/.agents/skills/` as a primary location, and `~/.claude/skills/` for compatibility ([Agent skills](https://cursor.com/docs/skills)). Run it on a new computer, or after adding a skill.
+
+## Sync into a project
+
+Projects that commit the skills, instead of linking them from a laptop, copy them with:
+
+```
+./sync.sh /path/to/project
+```
+
+From the project repo, after cloning or updating this skills repo:
+
+```
+/path/to/skills-repo/sync.sh .
+```
+
+The script copies every folder in `skills/` into the project's `.claude/skills/` and `.agents/skills/`, replaces those copies on the next run, and writes the skills-repo commit to `.sv-skills-version` in each of those folders. It leaves any other skill already in the project alone. It refuses to copy into the skills repo, or into a project skills folder that points inside it. Commit the copied folders and the version markers in the project repo.
+
+Cursor already loads project skills from `.agents/skills/`, and for compatibility from `.claude/skills/` ([Agent skills](https://cursor.com/docs/skills)). Those are the folders `sync.sh` writes, so it does not also copy into `.cursor/skills/`.
+
+Put the skills repo URL in the project's `AGENTS.md` under Skills, so a cloud agent can find this repo.
+
+Check: `./tests/run.sh`
 
 ## Later
 

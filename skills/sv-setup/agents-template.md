@@ -20,6 +20,10 @@
 
 - [`[path]`]([path]): [what it covers]
 
+## Skills
+
+- Skills repo URL: `[url]`. Cloud agents use this to open skill-edit PRs.
+
 ## Risky areas
 
 Stop and ask before changing these:

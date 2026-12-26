@@ -1,17 +1,20 @@
 ---
 name: sv-build
-description: Use when the user asks to build, implement or fix something while they're present - a GitHub issue ("build #42", "implement this issue"), or a feature or bug described in chat. Builds it test first, proves it works in the running app, runs sv-review, and opens one PR with the review packet as its description. Not for planning a feature before it's built, or for reviewing someone else's change.
+description: Use when the user asks to build, implement or fix something while they're present - a GitHub issue ("build #42", "implement this issue"), or a feature or bug described in chat. Also use unattended when a bot must build with no human to answer. Builds it test first, proves it works in the running app, runs sv-review, and opens one PR with the review packet as its description. Not for planning a feature before it's built, or for reviewing someone else's change.
+argument-hint: "[issue or description, or unattended]"
 ---
 
 # Build
 
 - **Does:** builds one GitHub issue, or a description, into one PR that's ready for review.
 - **How:** restates the goal, writes a failing test, then the code, proves it in the running app, runs review, and opens the PR.
-- **When:** the user has an issue, feature or bug to build and is there to answer questions.
-- **Settings:** test first: on. Wait for a yes before coding: only when the approach touches a risky area.
-- **Reports:** the review packet, whether merging closes the issue, and one line on where the time went.
+- **When:** the user has an issue, feature or bug to build and is there to answer questions. Unattended when they pass `unattended`, or no human will answer.
+- **Settings:** test first: on. Wait for a yes before coding: only when the approach touches a risky area. Unattended: off by default; attended behavior is unchanged when it is off.
+- **Reports:** the review packet, whether merging closes the issue, and one line on where the time went. Unattended also lists the reversible choices it made.
 
 Follow the code principles in `AGENTS.md`. When one changes a decision, say which one and what it changed.
+
+Unattended is on when the argument is `unattended`, or no human will answer. Otherwise stay attended.
 
 ## 1. Restate
 
@@ -24,11 +27,15 @@ Restate in plain words:
 
 A small choice that's easy to reverse, decide yourself and state it in the restatement, so the user can redirect it. Ask anything else now, in one round, each with a recommended answer. Don't ask what the repo can answer.
 
+Unattended: don't ask. Decide reversible choices yourself and list them in the PR description. If a blocked issue or a missing fact would change the goal, stop and report; don't open a PR.
+
 ## 2. Approach
 
 In a few lines: the files you'll change, what you'll delete, and the data shape if there is one. Prefer the smallest change and removing code before adding it.
 
 If the approach touches a risky area from `AGENTS.md`, wait for the user's yes. Otherwise, start.
+
+Unattended: if the work touches a risky area listed in the project's `AGENTS.md`, stop and report. Don't open a PR and don't push those changes.
 
 Branch from the base branch, following the repo's branch naming if it has one, otherwise `[issue number]-[short-name]`.
 
@@ -74,12 +81,16 @@ Show the user the packet and the images it will upload, and ask to push and open
 
 On yes, run `gh pr create --title "[title]" --body-file [artifacts folder]/packet.md` with one `--attach [file]` per image. GitHub stores the images outside the repo, so never commit them. If this `gh` has no `--attach`, say it needs updating and take the images out of the body. If an upload fails, the PR still opens, so don't run the command again. Check that the PR body shows no local paths. Never merge.
 
+Unattended: once `sv-review` is clean, push and open the PR yourself with the packet as the body, including the reversible choices. Don't wait for a yes. If the repo is public, keep other projects' names, code and data out of the PR. If review is not clean after the lighter second round, stop and report without opening the PR. Never merge.
+
 When there's an issue, the PR's last line decides what merging does to it:
 - **All of Done is met:** `Closes #[n]`, so merging closes the issue. If it's the last open sub-issue and the parent has nothing else left, add `Closes #[parent]`.
 - **Part of Done is missing:** say what's missing before asking to open the PR, and let the user choose: finish it now, or open the PR with `Part of #[n]` and comment on the issue with what's left.
+
+Unattended, when part of Done is missing: finish it if the rest is still this same piece of work; otherwise open the PR with `Part of #[n]` and comment on the issue with what's left.
 
 After opening a PR that should close an issue, check the link with `gh pr view [pr] --json closingIssuesReferences`. GitHub only closes issues when the PR merges into the default branch, so if the base is another branch, tell the user the issue will need closing by hand.
 
 ## 7. Report
 
-The review packet, whether merging closes the issue, then one line on where the time went, for example "most of it went to getting the e2e test to drive the login screen."
+The review packet, whether merging closes the issue, then one line on where the time went, for example "most of it went to getting the e2e test to drive the login screen." Unattended: also the PR URL and the reversible choices listed in it.
