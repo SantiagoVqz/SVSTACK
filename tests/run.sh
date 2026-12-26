@@ -23,6 +23,7 @@ need "$root/skills/sv-build/SKILL.md" "On yes, run"
 
 # Unattended sv-build is a documented setting.
 need "$root/skills/sv-build/SKILL.md" "unattended"
+need "$root/skills/sv-build/SKILL.md" "Don't open a PR and don't push those changes"
 need "$root/skills/sv-build/SKILL.md" "Never merge"
 
 # Local sv-reflect stays readlink + uncommitted.
@@ -79,6 +80,22 @@ else
     echo "sync removed a skill that is not from this repo" >&2
     fail=1
   fi
+  # A project skills folder that points at this repo must not delete the source skills.
+  clone=$(mktemp -d)
+  linked=$(mktemp -d)
+  git clone --local "$root" "$clone" >/dev/null
+  cp "$root/sync.sh" "$clone/sync.sh"
+  mkdir -p "$linked/.claude"
+  ln -s "$clone/skills" "$linked/.claude/skills"
+  if "$clone/sync.sh" "$linked"; then
+    echo "sync should refuse a project skills folder that points into the skills repo" >&2
+    fail=1
+  fi
+  if [ ! -f "$clone/skills/sv-build/SKILL.md" ]; then
+    echo "sync deleted source skills when the project folder pointed at them" >&2
+    fail=1
+  fi
+  rm -rf "$clone" "$linked"
 fi
 
 if [ "$fail" -ne 0 ]; then

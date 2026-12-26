@@ -14,7 +14,15 @@ fi
 
 project=$(cd "$project" && pwd -P)
 
-if [ "$project" = "$repo" ]; then
+inside_repo() {
+  path=$1
+  case "$path" in
+    "$repo"|"$repo"/*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+if inside_repo "$project"; then
   echo "Refusing to copy skills into the skills repo itself" >&2
   exit 1
 fi
@@ -23,10 +31,22 @@ version=$(git -C "$repo" rev-parse HEAD 2>/dev/null || echo unknown)
 
 for target in "$project/.claude/skills" "$project/.agents/skills"; do
   mkdir -p "$target"
+  real_target=$(cd "$target" && pwd -P)
+  if inside_repo "$real_target"; then
+    echo "Refusing to copy skills into $target: it points inside the skills repo" >&2
+    exit 1
+  fi
   for skill in "$repo"/skills/*; do
     [ -d "$skill" ] || continue
     name=$(basename "$skill")
     dest="$target/$name"
+    if [ -e "$dest" ]; then
+      real_dest=$(cd "$dest" && pwd -P)
+      if inside_repo "$real_dest"; then
+        echo "Refusing to replace $dest: it points inside the skills repo" >&2
+        exit 1
+      fi
+    fi
     rm -rf "$dest"
     cp -R "$skill" "$dest"
     echo "Copied $name to $dest"

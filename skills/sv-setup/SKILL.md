@@ -26,7 +26,7 @@ Look things up yourself; ask the user only what the repo can't answer.
 - **Launch and drive:** how the app starts locally (command, port, env vars, seed data, test user) and what can drive it (an existing e2e harness first, otherwise a browser tool, HTTP or the CLI itself).
 - **Risky areas:** code touching migrations, auth and permissions, payments, personal data, public APIs, data deletion, infra and deploy config. Name the actual paths.
 - **Existing docs:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`, and other docs for agents or developers. Keep what's there; don't repeat it.
-- **Skills repo URL:** from the project's docs, a copied skill's version marker, or the user. Cloud agents need it to open skill-edit PRs.
+- **Skills repo URL:** from the project's docs or the user. Cloud agents need it to open skill-edit PRs.
 
 ## 3. Ask once
 

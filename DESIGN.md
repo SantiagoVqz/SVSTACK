@@ -74,7 +74,7 @@ From the project repo, after cloning or updating this skills repo:
 /path/to/skills-repo/sync.sh .
 ```
 
-The script copies every `skills/sv-*` folder into the project's `.claude/skills/` and `.agents/skills/`, replaces those copies on the next run, and writes the skills-repo commit to `.sv-skills-version` in each of those folders. It leaves any other skill already in the project alone. Commit the copied folders and the version markers in the project repo.
+The script copies every folder in `skills/` into the project's `.claude/skills/` and `.agents/skills/`, replaces those copies on the next run, and writes the skills-repo commit to `.sv-skills-version` in each of those folders. It leaves any other skill already in the project alone. It refuses to copy into the skills repo, or into a project skills folder that points inside it. Commit the copied folders and the version markers in the project repo.
 
 Put the skills repo URL in the project's `AGENTS.md` under Skills, so a cloud agent can find this repo.
 

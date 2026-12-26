@@ -8,13 +8,13 @@ argument-hint: "[issue or description, or unattended]"
 
 - **Does:** builds one GitHub issue, or a description, into one PR that's ready for review.
 - **How:** restates the goal, writes a failing test, then the code, proves it in the running app, runs review, and opens the PR.
-- **When:** the user has an issue, feature or bug to build and is there to answer questions. Unattended when they pass `unattended`, say no human will answer, or the session is a cloud agent or other run with no human present.
+- **When:** the user has an issue, feature or bug to build and is there to answer questions. Unattended when they pass `unattended`, or no human will answer.
 - **Settings:** test first: on. Wait for a yes before coding: only when the approach touches a risky area. Unattended: off by default; attended behavior is unchanged when it is off.
 - **Reports:** the review packet, whether merging closes the issue, and one line on where the time went. Unattended also lists the reversible choices it made.
 
 Follow the code principles in `AGENTS.md`. When one changes a decision, say which one and what it changed.
 
-Unattended is on when the argument is `unattended`, the user says no human will answer, or the environment is a cloud agent, CI, or other run that cannot wait for a reply. Otherwise stay attended.
+Unattended is on when the argument is `unattended`, or no human will answer. Otherwise stay attended.
 
 ## 1. Restate
 
