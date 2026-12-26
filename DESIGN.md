@@ -58,7 +58,7 @@ Skills I type when I need them; no other skill calls them.
 
 ## Install
 
-`./install.sh` links every skill into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex). Run it on a new computer, or after adding a skill.
+`./install.sh` links every skill into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex). Cursor also loads those two user folders: `~/.agents/skills/` as a primary location, and `~/.claude/skills/` for compatibility ([Agent skills](https://cursor.com/docs/skills)). Run it on a new computer, or after adding a skill.
 
 ## Sync into a project
 
@@ -75,6 +75,8 @@ From the project repo, after cloning or updating this skills repo:
 ```
 
 The script copies every folder in `skills/` into the project's `.claude/skills/` and `.agents/skills/`, replaces those copies on the next run, and writes the skills-repo commit to `.sv-skills-version` in each of those folders. It leaves any other skill already in the project alone. It refuses to copy into the skills repo, or into a project skills folder that points inside it. Commit the copied folders and the version markers in the project repo.
+
+Cursor already loads project skills from `.agents/skills/`, and for compatibility from `.claude/skills/` ([Agent skills](https://cursor.com/docs/skills)). Those are the folders `sync.sh` writes, so it does not also copy into `.cursor/skills/`.
 
 Put the skills repo URL in the project's `AGENTS.md` under Skills, so a cloud agent can find this repo.
 
