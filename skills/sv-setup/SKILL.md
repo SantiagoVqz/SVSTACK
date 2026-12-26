@@ -26,6 +26,7 @@ Look things up yourself; ask the user only what the repo can't answer.
 - **Launch and drive:** how the app starts locally (command, port, env vars, seed data, test user) and what can drive it (an existing e2e harness first, otherwise a browser tool, HTTP or the CLI itself).
 - **Risky areas:** code touching migrations, auth and permissions, payments, personal data, public APIs, data deletion, infra and deploy config. Name the actual paths.
 - **Existing docs:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`, and other docs for agents or developers. Keep what's there; don't repeat it.
+- **Skills repo URL:** from the project's docs, a copied skill's version marker, or the user. Cloud agents need it to open skill-edit PRs.
 
 ## 3. Ask once
 
@@ -36,6 +37,7 @@ One round of numbered questions, only about gaps and guesses. Give each a recomm
 Use [agents-template.md](agents-template.md) for `AGENTS.md` and [app-map-template.md](app-map-template.md) for `docs/agents/app-map.md`.
 
 - If `AGENTS.md` exists, add the missing sections and leave the rest as it is.
+- Write the skills repo URL under Skills when you found it.
 - Leave out any command the repo doesn't have, rather than writing "none".
 - Each app map entry is short: where it is, what a user does there, and what proves it works.
 - Make `CLAUDE.md` a symlink to `AGENTS.md` (`ln -s AGENTS.md CLAUDE.md`), since Claude Code reads only `CLAUDE.md`. If `CLAUDE.md` has its own content, fold it into `AGENTS.md` and ask before replacing the file.
