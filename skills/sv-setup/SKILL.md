@@ -27,6 +27,7 @@ Look things up yourself; ask the user only what the repo can't answer.
 - **Risky areas:** code touching migrations, auth and permissions, payments, personal data, public APIs, data deletion, infra and deploy config. Name the actual paths.
 - **Code rules:** only what's particular to this repo, such as a required pattern or a banned library, found in its docs or lint config. General standards live in the `sv-principles` skill; don't copy them.
 - **Existing docs:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`, and other docs for agents or developers. Keep what's there; don't repeat it.
+- **Decision records:** the folder the repo already keeps them in, if any, such as `docs/adr/` or `docs/decisions/`. Use its path in the template.
 - **Skills repo URL:** from the project's docs or the user. Cloud agents need it to open skill-edit PRs.
 
 ## 3. Ask once

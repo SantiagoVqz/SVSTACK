@@ -16,6 +16,10 @@
 
 [docs/agents/app-map.md](docs/agents/app-map.md): how to launch and drive the app, and what proves each feature works.
 
+## Decision records
+
+`docs/adr/`: why things are the way they are, and what was rejected. Read the ones that touch your area before changing it. Skip any marked "Replaced by". To change a decision, add a new record and mark the old one; don't rewrite it.
+
 ## Where to find things
 
 - [`[path]`]([path]): [what it covers]

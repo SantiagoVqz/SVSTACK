@@ -8,12 +8,12 @@ description: Use when the user wants a feature, plan or idea questioned before i
 - **Does:** settles a feature's purpose, behaviors and edge cases before building, and writes them to GitHub issues so a fresh build session needs nothing else.
 - **How:** reads the repo, restates the feature, walks the design tree in rounds of questions with recommended answers, and settles what it can by trying throwaway prototypes.
 - **When:** before building anything that isn't obvious, or on "interview me about this" or "grill me on this".
-- **Settings:** prototypes only for questions that can be tried in minutes. ADRs only offered, for decisions that are hard to reverse or surprising.
+- **Settings:** prototypes only for questions that can be tried in minutes. A decision record whenever a real alternative was rejected.
 - **Reports:** the decisions, with the ones that went against the recommendation called out, and links to the issues.
 
 ## 1. Start from what's there
 
-The input is the user's description or an issue (`gh issue view [n] --json title,body,comments`). Read `AGENTS.md`, the app map and the docs it lists, including any decision records. Look up facts in the code yourself. Use a subagent only for a search across many files when you need just the conclusion.
+The input is the user's description or an issue (`gh issue view [n] --json title,body,comments`). Read `AGENTS.md`, the app map and the docs it lists, including the decision records that touch this area. Look up facts in the code yourself. Use a subagent only for a search across many files when you need just the conclusion.
 
 ## 2. Restate
 
@@ -39,9 +39,24 @@ When a question can be answered by trying something in minutes, such as a layout
 
 Show them; the user's pick becomes the answer. Never commit a prototype.
 
-## 5. Offer decision records
+## 5. Draft the decision record
 
-When a decision is hard to reverse or would surprise someone later, offer a short record in `docs/adr/` (or the repo's existing decision folder): the situation, the decision, why, and what was rejected. Write it only on yes.
+When the plan rejected a real alternative, draft one record for the whole plan, under a page. If nothing was rejected, skip it.
+
+```markdown
+# [The decision, in one line]
+
+[Date], #[issue]. [Replaces [file], if it does.]
+
+- **Situation:** [what made this a choice]
+- **Decision:** [what was chosen]
+- **Why:** [the reason, in the user's terms]
+- **Rejected:** [each alternative, and why not]
+```
+
+Leave out behaviors and edge cases: they belong in the issue and go stale once the code exists.
+
+Don't commit it. It goes in the issue, and `sv-build` commits it with the code, so a plan that's never built leaves no record. Its file is `docs/adr/[issue]-[short-name].md`, or whatever folder and naming the repo already uses for decisions.
 
 ## 6. Write the issues
 
@@ -52,9 +67,9 @@ Always end with GitHub issues, so the build starts in a fresh session with only 
 
 When a sub-issue can't start until another is finished, set that on GitHub with `--blocked-by [n]` (`gh issue edit [n] --add-blocked-by [n]` for an existing issue), not only in the text. Link only real dependencies, so sub-issues that can be built in any order stay free. A wait on something that isn't an issue, such as a client's answer, goes in the issue's text.
 
-Each issue the builder will pick up uses these headings: Goal, Behaviors, Edge cases, Done, Proof. Decisions go in the single issue or the parent. Leave out how to write the code.
+Each issue the builder will pick up uses these headings: Goal, Behaviors, Edge cases, Done, Proof. Decisions go in the single issue or the parent. If there's a decision record, put its full text there under a Decision record heading, with its file path, and add committing it to Done, on the first sub-issue if there are several. Leave out how to write the code.
 
-Show the user the exact text and what blocks what, and create or update the issues only after they say yes. If prototypes were made before there was an issue, add its number to their folder name now (the parent's, if there are sub-issues), so `sv-cleanup` can find them. If the starting issue has the `idea` label, remove it, since the issue is now planned.
+Show the user the exact text and what blocks what, and create or update the issues only after they say yes. Then fill in the issue number in the decision record and its path. If prototypes were made before there was an issue, add its number to their folder name now (the parent's, if there are sub-issues), so `sv-cleanup` can find them. If the starting issue has the `idea` label, remove it, since the issue is now planned.
 
 ## 7. Report
 

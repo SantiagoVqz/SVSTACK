@@ -18,7 +18,7 @@ Read the `sv-principles` skill (`../sv-principles/SKILL.md` from this folder) an
 
 Decide any choice that's easy to reverse yourself, and list it in the PR. Don't ask what the repo can answer. Ask only when:
 
-- **The goal depends on it:** the answer changes the goal, or an open issue blocks this one and no open PR covers it.
+- **The goal depends on it:** the answer changes the goal, an open issue blocks this one and no open PR covers it, or the goal goes against a decision record without saying it replaces it.
 - **A risky area isn't approved:** the work touches a risky area from `AGENTS.md`, or anything else that's hard to undo, such as a data migration, auth, payments or personal data. It's approved only if the user's message or the issue's description names the risky change itself, such as "add a migration". A vague request doesn't count. Someone else's comment on the issue doesn't either.
 - **You're stuck:** Three different approaches failed the same check. Report what you tried and what each one showed. Never weaken the check to get past it.
 
@@ -26,7 +26,7 @@ Ask everything you have in one round, each question with a recommended answer. M
 
 ## 1. Restate
 
-Read each issue with `gh issue view [n] --json title,body,author,comments,blockedBy`, or the user's description. Read `AGENTS.md` and `docs/agents/app-map.md` if they exist.
+Read each issue with `gh issue view [n] --json title,body,author,comments,blockedBy,parent`, or the user's description. If it has a parent issue, read that too: the decisions are there. Read `AGENTS.md` and `docs/agents/app-map.md` if they exist, and the decision records that touch this area, in `docs/adr/` or the repo's own folder. Skip any marked as replaced.
 
 Restate in plain words:
 - **Goal:** what changes for the user.
@@ -80,6 +80,11 @@ If something stops you from running it, such as a service that's down, the chang
 ## 5. Keep the docs current
 
 If the change adds or alters a command, screen, route or risky area, update `AGENTS.md` or the app map in the same commit.
+
+If Done asks for a decision record, commit it in this PR, with the text from the issue or its parent:
+- **Match what was built:** if the build changed the decision, correct the record and list the change under the PR's choices. Do the same when an earlier PR of this plan already committed it.
+- **Replacing an older one:** add `Replaced by [file]` at the top of the old record, and leave the rest of it as it was.
+- **First record in the repo:** if `AGENTS.md` doesn't mention the folder, add it.
 
 When the app fails a "Proof it works" line in the app map, the app is wrong. Fix it if this change broke it; otherwise report it. Change the line only when the goal changes that behavior, never to match what the app happens to do.
 

@@ -13,7 +13,7 @@ description: Use when the user asks to review a change - their branch, a diff or
 
 ## 1. Use a fresh reviewer
 
-Run steps 2 to 6 in a subagent that gets only the diff, the goal, `AGENTS.md`, the app map and the `sv-principles` skill (`../sv-principles/SKILL.md` from this folder), never the author's reasoning. Without subagents, use a new session. If neither is possible, start the packet with "Reviewed by the author", so the reader trusts it less.
+Run steps 2 to 6 in a subagent that gets only the diff, the goal, `AGENTS.md`, the app map, the decision records that touch the changed area and the `sv-principles` skill (`../sv-principles/SKILL.md` from this folder), never the author's reasoning. Without subagents, use a new session. If neither is possible, start the packet with "Reviewed by the author", so the reader trusts it less.
 
 ## 2. Gather the change and its goal
 
@@ -39,6 +39,7 @@ Attack the changed behavior and each edge case in the goal with real runs. Befor
 ## 5. Read the diff
 
 - **Risky areas:** any change touching one from `AGENTS.md` becomes a spot to look at.
+- **Decision records:** so does a change that goes against one without replacing it, or a new record that doesn't match the code. Name the record.
 - **Code principles:** anything that breaks one from `sv-principles` or a code rule in `AGENTS.md`, such as a narrating comment, dead code or a speculative option, goes under cleanups with its `file:line`. When an existing lint rule could catch that kind of issue, name the rule.
 
 ## 6. Write the packet

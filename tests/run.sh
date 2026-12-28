@@ -16,6 +16,9 @@ need() {
 
 build="$root/skills/sv-build/SKILL.md"
 reflect="$root/skills/sv-reflect/SKILL.md"
+interview="$root/skills/sv-interview/SKILL.md"
+review="$root/skills/sv-review/SKILL.md"
+setup_template="$root/skills/sv-setup/agents-template.md"
 
 # sv-build and sv-reflect have no modes.
 if grep -rniE "(un)?attended" "$root/skills" "$root/DESIGN.md"; then
@@ -41,6 +44,15 @@ need "$build" "CI failure the change caused"
 need "$build" "Never merge"
 need "$build" "details from other projects"
 need "$build" "Unrelated problems"
+
+# Interview drafts the decision record, build commits it, and later agents read it.
+need "$interview" "rejected a real alternative"
+need "$interview" "Don't commit it"
+need "$build" "If Done asks for a decision record"
+need "$build" "Replaced by"
+need "$build" "goes against a decision record"
+need "$review" "Decision records"
+need "$setup_template" "## Decision records"
 
 # sv-reflect always waits for approval.
 need "$reflect" "Wait for the user's answer, and apply only the numbers they approve"
