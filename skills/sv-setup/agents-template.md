@@ -30,16 +30,9 @@ Stop and ask before changing these:
 
 - [Area]: `[path]`
 
-## Code principles
+## Code rules
 
-1. **Smallest change that solves the problem.** Prefer deleting code to adding it.
-2. **Subtract before you add.** Remove dead or obsolete code before building on top of it.
-3. **No speculative code.** No options, guards or abstractions nobody needs yet.
-4. **Almost no comments.** Only a reason the code can't show: a workaround, a gotcha, a link. One line.
-5. **Easy to read.** Fewer layers, no hidden state, one way to do each thing.
-6. **Fix the cause, not the symptom.** Reproduce a bug before changing code.
-7. **Test what users can see,** not internals, so tests survive a refactor.
-8. **Prove it works on the real thing.** "It compiles" or "tests pass" alone is not proof.
+- [A rule particular to this repo that a lint rule doesn't already enforce]
 
 ## Keeping these docs current
 

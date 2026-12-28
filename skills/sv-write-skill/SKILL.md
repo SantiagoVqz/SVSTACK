@@ -31,7 +31,7 @@ Wait for a yes.
 
 Create `skills/sv-[name]/SKILL.md`, shaped like the others: frontmatter, the card, then numbered steps.
 
-- **Description:** it's all an agent sees when choosing a skill, so say what triggers it, in words the user would type, and what it's not for.
+- **Description:** it's all an agent sees when choosing a skill, so say what triggers it, in words the user would type, and what it's not for. Avoid ` #` and `: ` in it: YAML cuts the text off at the first and fails on the second.
 - **Only when typed:** add `disable-model-invocation: true` to the frontmatter for Claude Code, and `agents/openai.yaml` with `allow_implicit_invocation: false` under `policy` for Codex.
 - **Any agent:** name the outcome, not one agent's tool. Where a step needs something an agent may lack, such as subagents, say what to do without it.
 - **Any repo:** include a rule only if it's likely to matter in most repos, not because of one incident. The repo may be public, so leave out names and data from other projects.

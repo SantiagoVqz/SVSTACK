@@ -21,11 +21,13 @@ Skills for my work as a software developer, usable in any agent (Claude Code, Co
 | 2 | Every task states its goal, a pass/fail done check, and the proof wanted | PSTACK |
 | 2 | Proof means running the real thing, not "it compiles" | PSTACK, Level8 |
 | 2 | Test first | Matt |
+| 2 | A bug's cause is proven with runs, never guessed | PSTACK |
 | 3 | Interview in rounds, each question with a recommended answer | Matt |
 | 3 | Settle open questions with a quick prototype, not a debate | PSTACK |
 | 3 | Planning depth set by risk (migrations, auth, payments, personal data) | Level8 |
 | 3 | Spec and tickets exist to keep conversations small | Matt |
 | 4 | Agent docs, such as an app map, that make every task start faster | PSTACK |
+| 4 | Don't hide a bug behind a check; look for the same mistake elsewhere | PSTACK |
 | 6 | A mistake seen twice becomes a check or a skill edit | PSTACK, Matt |
 | 7 | The agent proves its own work; reviewers check evidence, not every line | PSTACK |
 | 7 | A different agent than the author reviews, and keeps only findings it can show failing | PSTACK, Addy |
@@ -38,10 +40,12 @@ Left out on purpose: lifecycle textbooks, multi-model panels, ticket graphs, scr
 
 | Skill | Does | How |
 |---|---|---|
-| **setup** | Makes a repo easy for any agent to work in. Run once per repo. | Reads the repo and writes the agent docs: commands, app map, risky areas, skills repo URL. Asks only about what it can't find. |
+| **setup** | Makes a repo easy for any agent to work in. Run once per repo. | Reads the repo and writes the agent docs: commands, app map, risky areas, code rules particular to the repo, and the skills repo URL. Asks only about what it can't find. |
 | **interview** | Settles a feature's purpose before building. | Starts from an idea or an issue. Walks the design tree: rounds of questions with recommended answers, following each answer's follow-ups until no branch is open. Settles what can be tried with a throwaway prototype. Offers an ADR only for decisions that are hard to reverse or surprising. Always ends with GitHub issues, so the build starts in a fresh session: one issue if the feature fits one build session, otherwise a parent issue with sub-issues, each sized to one fresh session (goal, done, proof; not the how). |
-| **build** | Builds one piece of work while I'm present, or unattended when a bot runs it. | States goal, done check and proof. Tests first, verifies in the running app using the app map. Keeps the agent docs current. Ends by running review and opening the PR, with its screenshots stored by GitHub and not in the repo. Unattended decides reversible choices, stops on a risky area, and opens the PR once review is clean; it never merges. Later becomes a hub that picks a building style (TDD, prototype-first, …), each its own skill; TDD stays inside until a second style exists. |
+| **diagnose** | Finds why a bug happens and proves it. | Reproduces it in a separate worktree, rules out causes with checks until one is left, then makes the bug come and go. Goes on to build only if I asked for a fix and the cause is proven; otherwise stops at the diagnosis. Production is read-only, and a database there needs my yes. |
+| **build** | Builds one piece of work while I'm present, or unattended when a bot runs it. | States goal, done check and proof. Tests first, runs diagnose when a bug's cause isn't clear, verifies in the running app using the app map. Keeps the agent docs current. Ends by running review and opening the PR, with its screenshots stored by GitHub and not in the repo. Unattended decides reversible choices, stops on a risky area, and opens the PR once review is clean; it never merges. Later becomes a hub that picks a building style (TDD, prototype-first, …), each its own skill; TDD stays inside until a second style exists. |
 | **review** | Makes any change cheap to review: my agent's work or a teammate's PR. | A fresh agent re-runs the proof, checks the diff against the code principles, and returns a review packet: one-minute summary, proof, the few spots worth a careful look, and only problems it can show failing. |
+| **principles** | Holds the code standards the other skills build and review by. | Eight principles, each with what breaking it looks like. Applies whenever an agent touches code, even with no other skill running. One skill, not one per principle. |
 | **reflect** | Turns something that went wrong, or took too long, into a change that stops it from happening again. Runs only when I type it. | Finds the lessons in a session, handoff or PR, and checks past review packets for repeats. Picks the strongest fix: a lint rule or type, then a test, then the agent docs, then a skill edit. A check needs the mistake twice; a skill edit needs it to be likely in most repos. I approve each change, and each new check is shown failing on the original mistake. On a laptop it finds the skills repo with `readlink` and leaves repo changes uncommitted. In a cloud agent it takes the skills repo URL from the project docs or an argument, opens one PR on the project repo for checks, lint, tests and docs, and one PR on the skills repo for skill edits. |
 | **write-skill** | Creates or changes a skill. Runs only when I type it. | I approve the skill card; it writes the rest, installs it and updates this file; I judge it by using it. |
 
@@ -89,16 +93,7 @@ Check: `./tests/run.sh`
 
 ## Code principles
 
-The code every skill writes or reviews follows these. Setup adds them to each repo's `AGENTS.md`, so agents follow them even without the skills, and review checks every diff against them.
-
-1. **Smallest change that solves the problem.** Prefer deleting code to adding it.
-2. **Subtract before you add.** Remove dead or obsolete code before building on top of it.
-3. **No speculative code.** No options, guards or abstractions nobody needs yet.
-4. **Almost no comments.** Only a reason the code can't show: a workaround, a gotcha, a link. One line.
-5. **Easy to read.** Fewer layers, no hidden state, one way to do each thing.
-6. **Fix the cause, not the symptom.** Reproduce a bug before changing code.
-7. **Test what users can see,** not internals, so tests survive a refactor.
-8. **Prove it works on the real thing.** "It compiles" or "tests pass" alone is not proof.
+The code every skill writes or reviews follows [sv-principles](skills/sv-principles/SKILL.md), the only copy. A repo's `AGENTS.md` holds only the rules particular to it, and wins when they disagree. The cost: someone without the skills doesn't see the general principles.
 
 ## Agent docs stay current without re-running setup
 
