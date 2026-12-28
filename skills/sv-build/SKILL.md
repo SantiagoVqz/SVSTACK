@@ -1,6 +1,6 @@
 ---
 name: sv-build
-description: Use when the user asks to build, implement or fix something while they're present - a GitHub issue ("build issue 42", "implement this issue"), or a feature or bug described in chat. Also use unattended when a bot must build with no human to answer. Builds it test first, proves it works in the running app, runs sv-review, and opens one PR with the review packet as its description. Not for planning a feature before it's built, finding out why something is broken, or reviewing someone else's change.
+description: Use when the user asks to build, implement or fix something while they're present - a GitHub issue ("build issue 42", "implement this issue"), or a feature or bug described in chat. Bots use it the same way, and their caller answers the questions; it runs unattended only when passed `unattended`. Builds it test first, proves it works in the running app, runs sv-review, and opens one PR with the review packet as its description. Not for planning a feature before it's built, finding out why something is broken, or reviewing someone else's change.
 argument-hint: "[issue or description, or unattended]"
 ---
 
@@ -8,13 +8,13 @@ argument-hint: "[issue or description, or unattended]"
 
 - **Does:** builds one GitHub issue, or a description, into one PR that's ready for review.
 - **How:** restates the goal, writes a failing test, then the code, proves it in the running app, runs review, and opens the PR.
-- **When:** the user has an issue, feature or bug to build and is there to answer questions. Unattended when they pass `unattended`, or no human will answer.
+- **When:** the user has an issue, feature or bug to build and is there to answer questions. A bot asks the same questions, and its caller answers them. Unattended only when the caller passes `unattended`.
 - **Settings:** test first: on. Wait for a yes before coding: only when the approach touches a risky area. Unattended: off by default; attended behavior is unchanged when it is off.
 - **Reports:** the review packet, whether merging closes the issue, and one line on where the time went. Unattended also lists the reversible choices it made.
 
 Read the `sv-principles` skill (`../sv-principles/SKILL.md` from this folder) and follow it, along with any code rules in `AGENTS.md`. When a principle changes a decision, say which one and what it changed.
 
-Unattended is on when the argument is `unattended`, or no human will answer. Otherwise stay attended.
+Unattended is on only when the caller passes `unattended`. Otherwise stay attended: ask and wait, even if no human seems to be there.
 
 ## 1. Restate
 

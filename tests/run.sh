@@ -21,8 +21,8 @@ need "$root/skills/sv-build/SKILL.md" "wait for the user's yes"
 need "$root/skills/sv-build/SKILL.md" "ask to push and open the PR"
 need "$root/skills/sv-build/SKILL.md" "On yes, run"
 
-# Unattended sv-build is a documented setting.
-need "$root/skills/sv-build/SKILL.md" "unattended"
+# Unattended sv-build is opt-in only.
+need "$root/skills/sv-build/SKILL.md" "Unattended is on only when the caller passes \`unattended\`"
 need "$root/skills/sv-build/SKILL.md" "Don't open a PR and don't push those changes"
 need "$root/skills/sv-build/SKILL.md" "Never merge"
 
