@@ -56,11 +56,11 @@ If the work turns out bigger or riskier than planned, come back here and change 
 
 Any edge case you already suspect gets its own test here; don't leave it for the reviewer to find.
 
-Run the tests and confirm they fail for the intended reason, not an import or setup error. Then write the code until it passes, and run the fast checks from `AGENTS.md`.
+Run the tests and confirm they fail for the intended reason, not an import or setup error. Then write the code until it passes, and run the fast checks: the ones in `AGENTS.md`, plus any quick one CI runs that it leaves out, such as lint.
 
 When a test would need heavy setup or fakes for half the app, say so and use the closest real check from step 4 instead.
 
-Unrelated problems you find along the way go in the report, not in this PR.
+Unrelated problems you find along the way go in the report, not in this PR. The exception is an old bug that makes the new behavior wrong or unsafe: fix it, and list it under the PR's choices.
 
 ## 4. Prove it in the running app
 
@@ -70,7 +70,7 @@ Use the app map to launch the app, drive the changed flow and capture the proof.
 - **Real contacts:** before testing anything that contacts real people or services, block it in the browser, and confirm the block works before the first click.
 - **Errors:** on every page you drive, record console errors and failed requests (4xx and 5xx). A page can look right and still be broken, so an error the change causes means it isn't proven.
 - **Text before images:** check page text, structure or stored values first. Look at an image only when the question is visual, such as spacing or overlap, since each one you open is sent again on every later step.
-- **Screenshots:** when the change is visible to a user, take one of it, before and after when it changes an existing screen. Take them last, once the code works, and save them straight to a file. Use JPEG for layout, PNG for fine detail such as text, thin borders or exact colour.
+- **Screenshots:** when the change shows on a screen, take one of it, before and after when it changes an existing screen. Take them last, once the code works, and save them straight to a file. Use JPEG for layout, PNG for fine detail such as text, thin borders or exact colour.
 - **Before shots:** take them from a separate worktree of the base branch, never by stashing, so the user's uncommitted work is never touched. Remove the worktree you created when done.
 
 Deliver only what the user will open, in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Put the thing to look at first at the top level; for a page or prototype, that's an HTML file that opens without a server. Sort the rest into folders such as `screenshots/` (one per screen and device) and `reports/`. Everything else you create outside the repo, such as test shots, logs, raw data and scripts, goes in `scratch/` inside that same folder, never loose in `/tmp`, so `sv-cleanup` can find it.
@@ -92,13 +92,13 @@ When the app fails a "Proof it works" line in the app map, the app is wrong. Fix
 - **Order:** with several PRs, which one this is, what it depends on, and what to merge first.
 - **Last line:** `Closes #[n]` on the PR that completes the issue, `Part of #[n]` on the ones before it. If it completes the last open sub-issue and the parent has nothing else left, add `Closes #[parent]`. If any of Done is missing, use `Part of #[n]` and say what's left.
 
-Under Proof, embed the screenshots that show the change, each with the commit whose code it shows: `![what it shows, at abc1234](screenshots/[name].png)`. Teammates can't open files on this computer, so if the file to open first is a local page, embed a screenshot of it instead.
+Under Proof, embed the screenshots that show the change, each with the commit whose code it shows: `![what it shows, at abc1234](screenshots/[name].png)`. Teammates can't open files on this computer, so if the file to open first is a local page, embed a screenshot of it instead. For a command-line change, paste the terminal output.
 
 **Check what becomes visible.** Never upload an image that shows a password, a key or a real person's data; retake it with test data. If `gh repo view --json visibility` says the repo is public, check the commits, PR text and images for secrets, personal data and details from other projects, and take them out before pushing.
 
 **Open it.** Once review is clean, push and open the PR without asking: `gh pr create --base [base] --title "[title]" --body-file [artifacts folder]/packet.md` with one `--attach [file]` per image. If the change isn't proven, open it as a draft with `--draft`, and start the body with "Not proven" and the reason. GitHub stores the images outside the repo, so never commit them. If this `gh` has no `--attach`, say it needs updating and take the images out of the body. If an upload fails, the PR still opens, so don't run the command again. Check that the PR body shows no local paths.
 
-**Check the issue link.** For a PR that should close an issue, run `gh pr view [pr] --json closingIssuesReferences`. GitHub only closes issues when the PR merges into the default branch. If this one is based on another branch, say in the PR that the issue may need closing by hand.
+**Check the issue link.** For a PR that should close an issue, run `gh pr view [pr] --json closingIssuesReferences`. GitHub only closes issues when the PR merges into the default branch. A PR based on another PR's branch shows no link yet: say in it to merge the PRs in order and delete each merged branch, which moves the next PR to the default branch and links the issue. If the repo's base branch isn't the default one, say the issue will need closing by hand.
 
 **Get CI green.** Wait for the PR's checks to finish. Fix each CI failure the change caused, run the fast checks, push, and update the PR body if the proof changed. If the fix changes behavior, repeat the lighter review round. A failure that also happens on the base branch isn't yours: report it. When a fix lands on a branch another PR is based on, bring it into that one too.
 
