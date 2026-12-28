@@ -14,27 +14,46 @@ need() {
   fi
 }
 
-# Attended sv-build stays the default and keeps its waits.
-need "$root/skills/sv-build/SKILL.md" "while they're present"
-need "$root/skills/sv-build/SKILL.md" "Ask anything else now, in one round"
-need "$root/skills/sv-build/SKILL.md" "wait for the user's yes"
-need "$root/skills/sv-build/SKILL.md" "ask to push and open the PR"
-need "$root/skills/sv-build/SKILL.md" "On yes, run"
+build="$root/skills/sv-build/SKILL.md"
+reflect="$root/skills/sv-reflect/SKILL.md"
 
-# Unattended sv-build is opt-in only.
-need "$root/skills/sv-build/SKILL.md" "Unattended is on only when the caller passes \`unattended\`"
-need "$root/skills/sv-build/SKILL.md" "Don't open a PR and don't push those changes"
-need "$root/skills/sv-build/SKILL.md" "Never merge"
+# sv-build and sv-reflect have no modes.
+if grep -rniE "(un)?attended" "$root/skills" "$root/DESIGN.md"; then
+  echo "a skill or DESIGN.md still mentions attended or unattended" >&2
+  fail=1
+fi
+
+# sv-build asks only when it matters, and keeps working meanwhile.
+need "$build" "Several related items"
+need "$build" "changes the goal"
+need "$build" "names the risky change itself"
+need "$build" "Someone else's comment"
+need "$build" "Three different approaches"
+need "$build" "Never weaken the check"
+need "$build" "the answer can't affect"
+
+# sv-build splits big work and opens PRs that are ready to check.
+need "$build" "Only the last PR closes the issue"
+need "$build" "base it on that branch"
+need "$build" "without asking"
+need "$build" "open it as a draft"
+need "$build" "CI failure the change caused"
+need "$build" "Never merge"
+need "$build" "details from other projects"
+need "$build" "Unrelated problems"
+
+# sv-reflect always waits for approval.
+need "$reflect" "Wait for the user's answer, and apply only the numbers they approve"
 
 # Local sv-reflect stays readlink + uncommitted.
-need "$root/skills/sv-reflect/SKILL.md" "readlink ~/.claude/skills/sv-reflect"
-need "$root/skills/sv-reflect/SKILL.md" "leave it uncommitted"
-need "$root/skills/sv-reflect/SKILL.md" "Don't push"
+need "$reflect" "readlink ~/.claude/skills/sv-reflect"
+need "$reflect" "leave it uncommitted"
+need "$reflect" "Don't push"
 
 # Cloud sv-reflect finds the skills repo and opens PRs.
-need "$root/skills/sv-reflect/SKILL.md" "skills repo URL"
-need "$root/skills/sv-reflect/SKILL.md" "one PR on the project repo"
-need "$root/skills/sv-reflect/SKILL.md" "one PR on the skills repo"
+need "$reflect" "skills repo URL"
+need "$reflect" "one PR on the project repo"
+need "$reflect" "one PR on the skills repo"
 
 if [ ! -x "$root/sync.sh" ]; then
   echo "missing executable $root/sync.sh" >&2
