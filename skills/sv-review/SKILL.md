@@ -13,7 +13,7 @@ description: Use when the user asks to review a change - their branch, a diff or
 
 ## 1. Use a fresh reviewer
 
-Run steps 2 to 5 in a subagent that gets only the diff, the goal, `AGENTS.md`, the app map and the `sv-principles` skill (`../sv-principles/SKILL.md` from this folder), never the author's reasoning. Without subagents, use a new session. If neither is possible, start the packet with "Reviewed by the author", so the reader trusts it less.
+Run steps 2 to 6 in a subagent that gets only the diff, the goal, `AGENTS.md`, the app map and the `sv-principles` skill (`../sv-principles/SKILL.md` from this folder), never the author's reasoning. Without subagents, use a new session. If neither is possible, start the packet with "Reviewed by the author", so the reader trusts it less.
 
 ## 2. Gather the change and its goal
 

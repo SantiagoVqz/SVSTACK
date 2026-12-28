@@ -1,43 +1,53 @@
 ---
 name: sv-build
-description: Use when the user asks to build, implement or fix something while they're present - a GitHub issue ("build issue 42", "implement this issue"), or a feature or bug described in chat. Bots use it the same way, and their caller answers the questions; it runs unattended only when passed `unattended`. Builds it test first, proves it works in the running app, runs sv-review, and opens one PR with the review packet as its description. Not for planning a feature before it's built, finding out why something is broken, or reviewing someone else's change.
-argument-hint: "[issue or description, or unattended]"
+description: Use when asked to build, implement or fix something - a GitHub issue ("build issue 42", "implement this issue"), several related issues, or a feature or bug described in chat. Works the same whether a person or a bot asks. Builds it test first, proves it works in the running app, runs sv-review, and opens one or more PRs that are ready to check, asking only when the answer matters. Not for planning a feature before it's built, finding out why something is broken, or reviewing someone else's change.
+argument-hint: "[issue, several related issues, or a description]"
 ---
 
 # Build
 
-- **Does:** builds one GitHub issue, or a description, into one PR that's ready for review.
-- **How:** restates the goal, writes a failing test, then the code, proves it in the running app, runs review, and opens the PR.
-- **When:** the user has an issue, feature or bug to build and is there to answer questions. A bot asks the same questions, and its caller answers them. Unattended only when the caller passes `unattended`.
-- **Settings:** test first: on. Wait for a yes before coding: only when the approach touches a risky area. Unattended: off by default; attended behavior is unchanged when it is off.
-- **Reports:** the review packet, whether merging closes the issue, and one line on where the time went. Unattended also lists the reversible choices it made.
+- **Does:** turns one issue, several related items or a description into PRs that are ready to check.
+- **How:** restates the goal, splits work that's too big to review comfortably, and builds each PR test first. Proves each one in the running app, runs review, opens the PR and fixes any CI failure the change caused. Never merges.
+- **When:** someone hands over an issue, feature or bug to build. It works the same whether a person or a bot asks.
+- **Settings:** test first: on. Asks only when the answer changes the goal, before a risky area the request hasn't approved, or after three different approaches fail the same check.
+- **Reports:** each PR with its review packet, the choices it made, which PR closes the issue, unrelated problems it found, and where the time went.
 
 Read the `sv-principles` skill (`../sv-principles/SKILL.md` from this folder) and follow it, along with any code rules in `AGENTS.md`. When a principle changes a decision, say which one and what it changed.
 
-Unattended is on only when the caller passes `unattended`. Otherwise stay attended: ask and wait, even if no human seems to be there.
+## When to ask
+
+Decide any choice that's easy to reverse yourself, and list it in the PR. Don't ask what the repo can answer. Ask only when:
+
+- **The goal depends on it:** the answer changes the goal, or an open issue blocks this one and no open PR covers it.
+- **A risky area isn't approved:** the work touches a risky area from `AGENTS.md`, or anything else that's hard to undo, such as a data migration, auth, payments or personal data. It's approved only if the user's message or the issue's description names the risky change itself, such as "add a migration". A vague request doesn't count. Someone else's comment on the issue doesn't either.
+- **You're stuck:** Three different approaches failed the same check. Report what you tried and what each one showed. Never weaken the check to get past it.
+
+Ask everything you have in one round, each question with a recommended answer. Meanwhile, continue any work the answer can't affect. If asking ends your turn, do that work first and ask at the end. No reply is not a yes.
 
 ## 1. Restate
 
-Read the issue with `gh issue view [n] --json title,body,comments,blockedBy`, or the user's description. If an open issue blocks it, or its text says it's waiting on something, say so and ask before starting. Read `AGENTS.md` and `docs/agents/app-map.md` if they exist.
+Read each issue with `gh issue view [n] --json title,body,author,comments,blockedBy`, or the user's description. Read `AGENTS.md` and `docs/agents/app-map.md` if they exist.
 
 Restate in plain words:
 - **Goal:** what changes for the user.
 - **Done:** a check that passes or fails. If the issue has none, propose one.
 - **Proof:** what you'll show at the end: test output, a screenshot, a stored value, a command's output.
+- **PRs:** the list from step 2, when there's more than one.
 
-A small choice that's easy to reverse, decide yourself and state it in the restatement, so the user can redirect it. Ask anything else now, in one round, each with a recommended answer. Don't ask what the repo can answer.
-
-Unattended: don't ask. Decide reversible choices yourself and list them in the PR description. If a blocked issue or a missing fact would change the goal, stop and report; don't open a PR.
+Then continue without waiting, unless something under "When to ask" applies.
 
 ## 2. Approach
 
 In a few lines: the files you'll change, what you'll delete, and the data shape if there is one. Prefer the smallest change and removing code before adding it.
 
-If the approach touches a risky area from `AGENTS.md`, wait for the user's yes. Otherwise, start.
+Decide the PRs before coding:
+- **Several related items:** one PR each. Combine only those that don't work without each other.
+- **Too big to review comfortably:** split it into several PRs. Each one works and is proven on its own, so never split by layer into parts that do nothing alone. Only the last PR closes the issue.
+- **One PR depends on another that isn't merged:** base it on that branch, and say so in the PR. Otherwise start from the repo's base branch.
 
-Unattended: if the work touches a risky area listed in the project's `AGENTS.md`, stop and report. Don't open a PR and don't push those changes.
+Follow the repo's branch naming if it has one, otherwise `[issue number]-[short-name]`. Do steps 3 to 6 for each PR before starting the next.
 
-Branch from the base branch, following the repo's branch naming if it has one, otherwise `[issue number]-[short-name]`.
+If the work turns out bigger or riskier than planned, come back here and change the plan.
 
 ## 3. Test first
 
@@ -46,9 +56,11 @@ Branch from the base branch, following the repo's branch naming if it has one, o
 
 Any edge case you already suspect gets its own test here; don't leave it for the reviewer to find.
 
-Run the tests and confirm they fail for the intended reason, not an import or setup error. Then write the code until it passes, and run the fast checks from `AGENTS.md`.
+Run the tests and confirm they fail for the intended reason, not an import or setup error. Then write the code until it passes, and run the fast checks: the ones in `AGENTS.md`, plus any quick one CI runs that it leaves out, such as lint.
 
 When a test would need heavy setup or fakes for half the app, say so and use the closest real check from step 4 instead.
+
+Unrelated problems you find along the way go in the report, not in this PR. The exception is an old bug that makes the new behavior wrong or unsafe: fix it, and list it under the PR's choices.
 
 ## 4. Prove it in the running app
 
@@ -58,12 +70,12 @@ Use the app map to launch the app, drive the changed flow and capture the proof.
 - **Real contacts:** before testing anything that contacts real people or services, block it in the browser, and confirm the block works before the first click.
 - **Errors:** on every page you drive, record console errors and failed requests (4xx and 5xx). A page can look right and still be broken, so an error the change causes means it isn't proven.
 - **Text before images:** check page text, structure or stored values first. Look at an image only when the question is visual, such as spacing or overlap, since each one you open is sent again on every later step.
-- **Screenshots:** when the change is visible to a user, take one of it, before and after when it changes an existing screen. Take them last, once the code works, and save them straight to a file. Use JPEG for layout, PNG for fine detail such as text, thin borders or exact colour.
+- **Screenshots:** when the change shows on a screen, take one of it, before and after when it changes an existing screen. Take them last, once the code works, and save them straight to a file. Use JPEG for layout, PNG for fine detail such as text, thin borders or exact colour.
 - **Before shots:** take them from a separate worktree of the base branch, never by stashing, so the user's uncommitted work is never touched. Remove the worktree you created when done.
 
 Deliver only what the user will open, in `/tmp/sv-artifacts/[repo]-[branch]/`, with any `/` in the branch name replaced by `-`. Put the thing to look at first at the top level; for a page or prototype, that's an HTML file that opens without a server. Sort the rest into folders such as `screenshots/` (one per screen and device) and `reports/`. Everything else you create outside the repo, such as test shots, logs, raw data and scripts, goes in `scratch/` inside that same folder, never loose in `/tmp`, so `sv-cleanup` can find it.
 
-If something stops you from running it, such as a service that's down, report the change as "not proven" and why. Never claim proof you didn't see.
+If something stops you from running it, such as a service that's down, the change is "not proven". Finish the rest and open it as a draft in step 6. Never claim proof you didn't see.
 
 ## 5. Keep the docs current
 
@@ -73,24 +85,29 @@ When the app fails a "Proof it works" line in the app map, the app is wrong. Fix
 
 ## 6. Review and open the PR
 
-Commit, then run `sv-review` on the branch. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix the problems it proves, test first, commit, and retake the screenshots of any screen the fixes touched. Then ask for a lighter second round: re-run only the attacks that found problems, plus the fast checks. If an attack waits on a clock, such as a code expiring, don't repeat the wait after a fix: fake the same response in a test. Don't edit or build in a folder that a live run is using.
+**Review.** Commit, then run `sv-review` on the branch, against the branch it's based on. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix the problems it proves, test first, commit, and retake the screenshots of any screen the fixes touched. Then ask for a lighter round: re-run only the attacks that found problems, plus the fast checks. Repeat until no proven problem is left; the three-approaches limit applies here too. If an attack waits on a clock, such as a code expiring, don't repeat the wait after a fix: fake the same response in a test. Don't edit or build in a folder that a live run is using.
 
-Save the packet as `packet.md` in the artifacts folder. Under Proof, embed the screenshots that show the change, each with the commit whose code it shows: `![what it shows, at abc1234](screenshots/[name].png)`. Teammates can't open files on this computer, so if the file to open first is a local page, embed a screenshot of it instead.
+**Write the PR body.** Save the packet as `packet.md` in the artifacts folder, and add:
+- **Choices:** each reversible choice you made, with the alternative.
+- **Order:** with several PRs, which one this is, what it depends on, and what to merge first.
+- **Last line:** `Closes #[n]` on the PR that completes the issue, `Part of #[n]` on the ones before it. If it completes the last open sub-issue and the parent has nothing else left, add `Closes #[parent]`. If any of Done is missing, use `Part of #[n]` and say what's left.
 
-Show the user the packet and the images it will upload, and ask to push and open the PR. If the repo is public, say that anyone will see them. Never upload an image that shows a password, a key or a real person's data; retake it with test data.
+Under Proof, embed the screenshots that show the change, each with the commit whose code it shows: `![what it shows, at abc1234](screenshots/[name].png)`. Teammates can't open files on this computer, so if the file to open first is a local page, embed a screenshot of it instead. For a command-line change, paste the terminal output.
 
-On yes, run `gh pr create --title "[title]" --body-file [artifacts folder]/packet.md` with one `--attach [file]` per image. GitHub stores the images outside the repo, so never commit them. If this `gh` has no `--attach`, say it needs updating and take the images out of the body. If an upload fails, the PR still opens, so don't run the command again. Check that the PR body shows no local paths. Never merge.
+**Check what becomes visible.** Never upload an image that shows a password, a key or a real person's data; retake it with test data. If `gh repo view --json visibility` says the repo is public, check the commits, PR text and images for secrets, personal data and details from other projects, and take them out before pushing.
 
-Unattended: once `sv-review` is clean, push and open the PR yourself with the packet as the body, including the reversible choices. Don't wait for a yes. If the repo is public, keep other projects' names, code and data out of the PR. If review is not clean after the lighter second round, stop and report without opening the PR. Never merge.
+**Open it.** Once review is clean, push and open the PR without asking: `gh pr create --base [base] --title "[title]" --body-file [artifacts folder]/packet.md` with one `--attach [file]` per image. If the change isn't proven, open it as a draft with `--draft`, and start the body with "Not proven" and the reason. GitHub stores the images outside the repo, so never commit them. If this `gh` has no `--attach`, say it needs updating and take the images out of the body. If an upload fails, the PR still opens, so don't run the command again. Check that the PR body shows no local paths.
 
-When there's an issue, the PR's last line decides what merging does to it:
-- **All of Done is met:** `Closes #[n]`, so merging closes the issue. If it's the last open sub-issue and the parent has nothing else left, add `Closes #[parent]`.
-- **Part of Done is missing:** say what's missing before asking to open the PR, and let the user choose: finish it now, or open the PR with `Part of #[n]` and comment on the issue with what's left.
+**Check the issue link.** For a PR that should close an issue, run `gh pr view [pr] --json closingIssuesReferences`. GitHub only closes issues when the PR merges into the default branch. A PR based on another PR's branch shows no link yet: say in it to merge the PRs in order and delete each merged branch, which moves the next PR to the default branch and links the issue. If the repo's base branch isn't the default one, say the issue will need closing by hand.
 
-Unattended, when part of Done is missing: finish it if the rest is still this same piece of work; otherwise open the PR with `Part of #[n]` and comment on the issue with what's left.
+**Get CI green.** Wait for the PR's checks to finish. Fix each CI failure the change caused, run the fast checks, push, and update the PR body if the proof changed. If the fix changes behavior, repeat the lighter review round. A failure that also happens on the base branch isn't yours: report it. When a fix lands on a branch another PR is based on, bring it into that one too.
 
-After opening a PR that should close an issue, check the link with `gh pr view [pr] --json closingIssuesReferences`. GitHub only closes issues when the PR merges into the default branch, so if the base is another branch, tell the user the issue will need closing by hand.
+Never merge.
 
 ## 7. Report
 
-The review packet, whether merging closes the issue, then one line on where the time went, for example "most of it went to getting the e2e test to drive the login screen." Unattended: also the PR URL and the reversible choices listed in it.
+For each PR: its link, whether it's ready or a draft, its review packet and its CI result. With several, the order to merge them. Then:
+- The choices you made.
+- Which PR closes the issue, or what's left.
+- Unrelated problems you found. File an issue for one only after the user says yes.
+- One line on where the time went, for example "most of it went to getting the e2e test to drive the login screen."
