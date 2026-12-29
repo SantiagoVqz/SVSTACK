@@ -43,7 +43,9 @@ Clear names explain what the code does. Comment only a reason the code can't sho
 
 Fewer layers, no hidden state, one way to do each thing.
 
-**Broken when:** following one action means jumping through functions that only call the next one, a function changes something its name doesn't say, or the diff adds a second way to do what the repo already does.
+When another program has the final say on the same input, such as the parser that renders a text, use that program. If you can't, test against it, not only against your own copy of its rules.
+
+**Broken when:** following one action means jumping through functions that only call the next one, a function changes something its name doesn't say, the diff adds a second way to do what the repo already does, or a check copies another program's rules and was never compared with it.
 
 ## 6. Fix the cause, not the symptom
 
@@ -56,9 +58,9 @@ Reproduce a bug before changing code, and fix the first place that went wrong, n
 
 ## 7. Test what users can see
 
-Test behavior, not internals, so tests survive a refactor.
+Test behavior, not internals, so tests survive a refactor. A test gives the same result every time: wait for the thing it checks to finish, such as an animation or a request, not for a fixed time.
 
-**Broken when:** a test checks that an internal function was called, mocks the thing it's testing, or would still pass with the feature broken.
+**Broken when:** a test checks that an internal function was called, mocks the thing it's testing, would still pass with the feature broken, or passes or fails depending on timing.
 
 ## 8. Prove it works on the real thing
 

@@ -68,6 +68,8 @@ Any edge case you already suspect gets its own test here; don't leave it for the
 
 Run the tests and confirm they fail for the intended reason, not an import or setup error. Then write the code until it passes, and run the fast checks: the ones in `AGENTS.md`, plus any quick one CI runs that it leaves out, such as lint.
 
+Run each new test that depends on timing, such as a browser test, at least five times while other tests run. One pass doesn't show it's stable.
+
 Give every test run and script a time limit, about three times what it normally takes. If it hits the limit, find what it's waiting on before running it again.
 
 When a test would need heavy setup or fakes for half the app, say so and use the closest real check from step 4 instead.
