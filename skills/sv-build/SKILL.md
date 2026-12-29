@@ -7,7 +7,7 @@ argument-hint: "[issue, several related issues, or a description]"
 # Build
 
 - **Does:** turns one issue, several related items or a description into PRs that are ready to check.
-- **How:** restates the goal, splits work that's too big to review comfortably, and builds each PR test first. Proves each one in the running app, runs review, opens the PR and fixes any CI failure the change caused. Never merges.
+- **How:** restates the goal, splits work that's too big to review comfortably, and builds each PR test first, in a worktree of its own so other sessions can run at the same time. Proves each one in the running app, runs review, opens the PR and fixes any CI failure the change caused. Never merges.
 - **When:** someone hands over an issue, feature or bug to build. It works the same whether a person or a bot asks.
 - **Settings:** test first: on. Asks only when the answer changes the goal, before a risky area the request hasn't approved, or after three different approaches fail the same check.
 - **Reports:** each PR with its review packet, the choices it made, which PR closes the issue, unrelated problems it found, and where the time went.
@@ -47,11 +47,22 @@ In a few lines: the files you'll change, what you'll delete, and the data shape 
 Decide the PRs before coding:
 - **Several related items:** one PR each. Combine only those that don't work without each other.
 - **Too big to review comfortably:** split it into several PRs. Each one works and is proven on its own, so never split by layer into parts that do nothing alone. Only the last PR closes the issue.
-- **One PR depends on another that isn't merged:** base it on that branch, and say so in the PR. Otherwise start from the repo's base branch.
+- **One PR depends on another that isn't merged:** base it on that branch, and say so in the PR. Otherwise start from the latest version of the repo's base branch on the remote.
 
 Follow the repo's branch naming if it has one, otherwise `[issue number]-[short-name]`. Do steps 3 to 6 for each PR before starting the next.
 
 If the work turns out bigger or riskier than planned, come back here and change the plan.
+
+**Work in a worktree of your own,** never in the user's folder: other sessions may be using it. Skip this if the session already has a checkout to itself, such as a worktree made for this work or a cloud machine.
+
+- **Where:** the repo's usual place for worktrees, otherwise `[repo]-worktrees/[branch]` next to the main checkout. If this branch already has one, continue there, unless another session is using it. Several PRs in one build share a worktree, one branch at a time.
+- **Set it up:** install the dependencies and copy the ignored config it needs, such as `.env`, from the main checkout. Leave the user's uncommitted changes where they are. If the work needs them, copy them in and list that under the PR's choices.
+- **Ports:** use free ones, and point each part of the app at this worktree's other parts. Never stop a server you didn't start.
+- **Database:** give it its own, named in this worktree's config, if the change alters the schema or edits data in bulk. Do the same for the test database if test runs reset it. Never reset, migrate or recreate a shared one.
+- **Running a second copy:** follow the app map's "Second copy" line. If it has none, work it out and add it in this PR. If the app can't run twice, do everything else first, then wait for the other copy to stop. If it stays up, the change is "not proven".
+- **Subagents:** give each one, the reviewer included, the worktree's path. They may start in the user's folder.
+
+Leave the worktree in place at the end, since the PR may need fixes; `sv-cleanup` removes it after the merge. Stop the servers you started.
 
 ## 3. Test first
 
@@ -118,7 +129,7 @@ Never merge.
 
 ## 7. Report
 
-For each PR: its link, whether it's ready or a draft, its review packet and its CI result. With several, the order to merge them. Then:
+For each PR: its link, whether it's ready or a draft, its worktree's folder, its review packet and its CI result. With several, the order to merge them. Then:
 - The choices you made.
 - Which PR closes the issue, or what's left.
 - Unrelated problems you found. File an issue for one only after the user says yes.

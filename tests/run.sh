@@ -18,7 +18,9 @@ build="$root/skills/sv-build/SKILL.md"
 reflect="$root/skills/sv-reflect/SKILL.md"
 interview="$root/skills/sv-interview/SKILL.md"
 review="$root/skills/sv-review/SKILL.md"
+setup="$root/skills/sv-setup/SKILL.md"
 setup_template="$root/skills/sv-setup/agents-template.md"
+app_map_template="$root/skills/sv-setup/app-map-template.md"
 
 # sv-build and sv-reflect have no modes.
 if grep -rniE "(un)?attended" "$root/skills" "$root/DESIGN.md"; then
@@ -44,6 +46,14 @@ need "$build" "CI failure the change caused"
 need "$build" "Never merge"
 need "$build" "details from other projects"
 need "$build" "Unrelated problems"
+
+# Builds run side by side, each in its own worktree.
+need "$build" "Work in a worktree of your own"
+need "$build" "Never stop a server you didn't start"
+need "$build" "Never reset, migrate or recreate a shared one"
+need "$build" '"Second copy" line'
+need "$setup" "Second copy"
+need "$app_map_template" "Second copy"
 
 # Interview drafts the decision record, build commits it, and later agents read it.
 need "$interview" "rejected a real alternative"

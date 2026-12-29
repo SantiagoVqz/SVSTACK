@@ -24,6 +24,7 @@ Look things up yourself; ask the user only what the repo can't answer.
 - **Commands:** package scripts, Makefile, task runners, CI workflows, README. Find install, dev, test, how to run a single test file, lint, typecheck and build. Run the fast ones (lint, typecheck, unit tests) once to confirm they work; mark slow ones "not run".
 - **App surface:** routes, pages, screens, CLI commands or API endpoints, from the router, the pages folder or the command definitions.
 - **Launch and drive:** how the app starts locally (command, port, env vars, seed data, test user) and what can drive it (an existing e2e harness first, otherwise a browser tool, HTTP or the CLI itself).
+- **Second copy:** whether another worktree's copy of the app can run at the same time, since builds run side by side. Find what sets each port, how a copy gets its own database and test database, and what stays shared. Try it if the app starts quickly; otherwise mark it "not tried".
 - **Risky areas:** code touching migrations, auth and permissions, payments, personal data, public APIs, data deletion, infra and deploy config. Name the actual paths.
 - **Code rules:** only what's particular to this repo, such as a required pattern or a banned library, found in its docs or lint config. General standards live in the `sv-principles` skill; don't copy them.
 - **Existing docs:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`, and other docs for agents or developers. Keep what's there; don't repeat it.
