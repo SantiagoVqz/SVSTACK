@@ -96,22 +96,23 @@ When the app fails a "Proof it works" line in the app map, the app is wrong. Fix
 
 ## 6. Review and open the PR
 
-**Review.** Commit, then run `sv-review` on the branch, against the branch it's based on. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix the problems it proves, test first, commit, and retake the screenshots of any screen the fixes touched. Then ask for a lighter round: re-run only the attacks that found problems, plus the fast checks. Repeat until no proven problem is left; the three-approaches limit applies here too. If an attack waits on a clock, such as a code expiring, don't repeat the wait after a fix: fake the same response in a test. Don't edit or build in a folder that a live run is using.
+**Review.** Commit, then run `sv-review` against the branch this one is based on. Give the reviewer only what `sv-review` asks for, never your own list of things to attack. Fix each problem it proves, test first, commit, and retake the screenshots of any screen you touched. Then ask for a lighter round: only the attacks that found problems, plus the fast checks. Repeat until none is left; the three-approaches limit applies. Don't repeat an attack's long wait, such as a code expiring: fake that response in a test. Don't edit or build in a folder that a live run is using.
 
 **Write the PR body.** Save the packet as `packet.md` in the artifacts folder, and add:
+- **Screenshots:** under Proof, each with the commit whose code it shows: `![what it shows, at abc1234](screenshots/[name].png)`. If the file to open first is a local page, embed a screenshot of it. For a command-line change, paste the terminal output.
 - **Choices:** each reversible choice you made, with the alternative.
 - **Order:** with several PRs, which one this is, what it depends on, and what to merge first.
-- **Last line:** `Closes #[n]` on the PR that completes the issue, `Part of #[n]` on the ones before it. If it completes the last open sub-issue and the parent has nothing else left, add `Closes #[parent]`. If any of Done is missing, use `Part of #[n]` and say what's left.
+- **Last line:** `Closes #[n]` if this PR completes the issue, otherwise `Part of #[n]` and what's left. Add `Closes #[parent]` if that leaves nothing open in the parent.
 
-Under Proof, embed the screenshots that show the change, each with the commit whose code it shows: `![what it shows, at abc1234](screenshots/[name].png)`. Teammates can't open files on this computer, so if the file to open first is a local page, embed a screenshot of it instead. For a command-line change, paste the terminal output.
+**Check what becomes visible.** Never upload an image that shows a password, a key or a real person's data; retake it with test data. If the repo is public (`gh repo view --json visibility`), take secrets, personal data and details from other projects out of the commits, PR text and images before pushing.
 
-**Check what becomes visible.** Never upload an image that shows a password, a key or a real person's data; retake it with test data. If `gh repo view --json visibility` says the repo is public, check the commits, PR text and images for secrets, personal data and details from other projects, and take them out before pushing.
+**Open it.** Once review is clean, push and open the PR without asking: `gh pr create --base [base] --title "[title]" --body-file [artifacts folder]/packet.md` with one `--attach [file]` per image. Never commit the images. If the change isn't proven, add `--draft` and start the body with "Not proven" and the reason. If this `gh` has no `--attach`, take the images out and say it needs updating. If an upload fails, the PR still opens, so don't run the command again. Check that the body shows no local paths.
 
-**Open it.** Once review is clean, push and open the PR without asking: `gh pr create --base [base] --title "[title]" --body-file [artifacts folder]/packet.md` with one `--attach [file]` per image. If the change isn't proven, open it as a draft with `--draft`, and start the body with "Not proven" and the reason. GitHub stores the images outside the repo, so never commit them. If this `gh` has no `--attach`, say it needs updating and take the images out of the body. If an upload fails, the PR still opens, so don't run the command again. Check that the PR body shows no local paths.
+**Check the issue link** with `gh pr view [pr] --json closingIssuesReferences`. GitHub closes an issue only when its PR merges into the default branch:
+- **The repo's base branch isn't the default one:** say the issue will need closing by hand.
+- **Based on another PR's branch:** no link shows yet. Say in the PR to merge in order and delete each merged branch, which links the next one.
 
-**Check the issue link.** For a PR that should close an issue, run `gh pr view [pr] --json closingIssuesReferences`. GitHub only closes issues when the PR merges into the default branch. A PR based on another PR's branch shows no link yet: say in it to merge the PRs in order and delete each merged branch, which moves the next PR to the default branch and links the issue. If the repo's base branch isn't the default one, say the issue will need closing by hand.
-
-**Get CI green.** Wait for the PR's checks to finish. Fix each CI failure the change caused, run the fast checks, push, and update the PR body if the proof changed. If the fix changes behavior, repeat the lighter review round. A failure that also happens on the base branch isn't yours: report it. When a fix lands on a branch another PR is based on, bring it into that one too.
+**Get CI green.** Wait for the checks. Fix each failure the change caused, run the fast checks, push, and update the PR body if the proof changed. If a fix changes behavior, repeat the lighter review round. Report a failure that also happens on the base branch; it isn't yours. Bring each fix into any PR branch based on this one.
 
 Never merge.
 
