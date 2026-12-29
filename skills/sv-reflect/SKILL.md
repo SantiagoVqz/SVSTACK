@@ -32,9 +32,11 @@ Use the first one that would have caught the mistake:
 1. **Lint rule or type.** Turn on an existing rule before writing one.
 2. **Test.**
 3. **A line in the agent docs:** `AGENTS.md` or the app map. Fix or replace a line that's already there before adding one.
-4. **Skill edit,** only when the skill's own instructions caused the mistake.
+4. **Skill edit,** only when the skill's own instructions, or a rule missing from them, let the mistake in.
 
 A check or a docs line needs the mistake to have happened twice. A wrong fact in the docs, such as a command that fails, is fixed the first time. A skill edit needs the mistake to be likely in most repos, however often it happened in this one.
+
+After a repo fix, ask what let the mistake in. If a skill could have stopped it in any repo, propose that rule too.
 
 ## 4. Show the proposal
 
