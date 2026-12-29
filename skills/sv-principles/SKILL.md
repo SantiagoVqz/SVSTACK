@@ -43,9 +43,7 @@ Clear names explain what the code does. Comment only a reason the code can't sho
 
 Fewer layers, no hidden state, one way to do each thing.
 
-When another program has the final say on the same input, such as the parser that renders a text, use that program. If you can't, test against it, not only against your own copy of its rules.
-
-**Broken when:** following one action means jumping through functions that only call the next one, a function changes something its name doesn't say, the diff adds a second way to do what the repo already does, or a check copies another program's rules and was never compared with it.
+**Broken when:** following one action means jumping through functions that only call the next one, a function changes something its name doesn't say, the diff adds a second way to do what the repo already does, or a check copies another program's rules, such as its parser's, instead of using it or testing against it.
 
 ## 6. Fix the cause, not the symptom
 
@@ -58,9 +56,9 @@ Reproduce a bug before changing code, and fix the first place that went wrong, n
 
 ## 7. Test what users can see
 
-Test behavior, not internals, so tests survive a refactor. A test gives the same result every time: wait for the thing it checks to finish, such as an animation or a request, not for a fixed time.
+Test behavior, not internals, so tests survive a refactor.
 
-**Broken when:** a test checks that an internal function was called, mocks the thing it's testing, would still pass with the feature broken, or passes or fails depending on timing.
+**Broken when:** a test checks that an internal function was called, mocks the thing it's testing, would still pass with the feature broken, or depends on timing instead of waiting for what it checks to finish.
 
 ## 8. Prove it works on the real thing
 

@@ -26,13 +26,7 @@ Ask everything you have in one round, each question with a recommended answer. M
 
 ## Keep the session small
 
-Everything you read or print is sent again on every later step.
-
-- **Files you won't edit,** such as library code or another app: have a subagent read them and return only the answers, with `file:line`.
-- **A hard part that stands alone,** such as a parser: have a subagent build and test it, and return the result.
-- **Long output:** send it to a file, and print only failures and totals.
-
-Without subagents, search first and read only the lines you need.
+Everything you read or print is sent again on every later step. Have subagents read files you won't edit, such as library code, and build hard parts that stand alone, such as a parser, returning only the answer or result. Send long output to a file, and print only failures and totals. Without subagents, search first and read only the lines you need.
 
 ## 1. Restate
 
@@ -68,9 +62,7 @@ Any edge case you already suspect gets its own test here; don't leave it for the
 
 Run the tests and confirm they fail for the intended reason, not an import or setup error. Then write the code until it passes, and run the fast checks: the ones in `AGENTS.md`, plus any quick one CI runs that it leaves out, such as lint.
 
-Run each new test that depends on timing, such as a browser test, at least five times while other tests run. One pass doesn't show it's stable.
-
-Give every test run and script a time limit, about three times what it normally takes. If it hits the limit, find what it's waiting on before running it again.
+Run each new browser test, or any other that depends on timing, five times while other tests run. Give every run a time limit, about three times what it normally takes; if it hits the limit, find what it's waiting on first.
 
 When a test would need heavy setup or fakes for half the app, say so and use the closest real check from step 4 instead.
 
