@@ -24,6 +24,16 @@ Decide any choice that's easy to reverse yourself, and list it in the PR. Don't 
 
 Ask everything you have in one round, each question with a recommended answer. Meanwhile, continue any work the answer can't affect. If asking ends your turn, do that work first and ask at the end. No reply is not a yes.
 
+## Keep the session small
+
+Everything you read or print is sent again on every later step.
+
+- **Files you won't edit,** such as library code or another app: have a subagent read them and return only the answers, with `file:line`.
+- **A hard part that stands alone,** such as a parser: have a subagent build and test it, and return the result.
+- **Long output:** send it to a file, and print only failures and totals.
+
+Without subagents, search first and read only the lines you need.
+
 ## 1. Restate
 
 Read each issue with `gh issue view [n] --json title,body,author,comments,blockedBy,parent`, or the user's description. If it has a parent issue, read that too: the decisions are there. Read `AGENTS.md` and `docs/agents/app-map.md` if they exist, and the decision records that touch this area, in `docs/adr/` or the repo's own folder. Skip any marked as replaced.
@@ -57,6 +67,8 @@ If the work turns out bigger or riskier than planned, come back here and change 
 Any edge case you already suspect gets its own test here; don't leave it for the reviewer to find.
 
 Run the tests and confirm they fail for the intended reason, not an import or setup error. Then write the code until it passes, and run the fast checks: the ones in `AGENTS.md`, plus any quick one CI runs that it leaves out, such as lint.
+
+Give every test run and script a time limit, about three times what it normally takes. If it hits the limit, find what it's waiting on before running it again.
 
 When a test would need heavy setup or fakes for half the app, say so and use the closest real check from step 4 instead.
 
