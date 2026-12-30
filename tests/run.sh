@@ -66,8 +66,8 @@ need "$setup_template" "## Decision records"
 
 # sv-review waits for the user between PRs that build on each other, and lets unrelated ones run in parallel.
 need "$review" "wait for the user's go"
-need "$review" "can be reviewed in parallel, each in its own worktree"
-need "$review" '"one by one" means waiting for their go after each PR'
+need "$review" "review them in parallel if you can, otherwise one after another"
+need "$review" 'One builds on another, or the user says "one by one"'
 
 # sv-reflect always waits for approval.
 need "$reflect" "Wait for the user's answer, and apply only the numbers they approve"
