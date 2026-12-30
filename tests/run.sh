@@ -64,6 +64,11 @@ need "$build" "goes against a decision record"
 need "$review" "Decision records"
 need "$setup_template" "## Decision records"
 
+# sv-review takes several PRs one at a time, and waits for the user in between.
+need "$review" "Several PRs are reviewed one at a time"
+need "$review" "Start the next one only when the user says to"
+need "$review" "Never chain, queue or run reviews in parallel"
+
 # sv-reflect always waits for approval.
 need "$reflect" "Wait for the user's answer, and apply only the numbers they approve"
 
