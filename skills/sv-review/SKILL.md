@@ -1,6 +1,6 @@
 ---
 name: sv-review
-description: Use when the user asks to review a change - their branch, a diff or a teammate's PR ("review PR 123", "review this branch", "is this PR ok?") - and when sv-build reaches its review step. A fresh agent re-runs the proof, tries to break the change, and returns a review packet with only the problems it can show failing. Reports only; never edits the code under review.
+description: Use when the user asks to review a change - their branch, a diff or a teammate's PR ("review PR 123", "review this branch", "is this PR ok?") - and when sv-build reaches its review step. A fresh agent re-runs the proof, tries to break the change, and returns a review packet with only the problems it can show failing. With several PRs, waits for the user's go between ones that build on each other, or when asked for "one by one". Reports only; never edits the code under review.
 ---
 
 # Review
@@ -8,12 +8,19 @@ description: Use when the user asks to review a change - their branch, a diff or
 - **Does:** turns a change into a review packet, so a person checks evidence instead of reading every line.
 - **How:** a fresh agent re-runs the proof and checks, tries to break the changed behavior, reads the diff against the code principles and risky areas, and keeps only the problems it can show failing.
 - **When:** at the end of every build, or on any branch or PR the user names.
-- **Settings:** reports only, never fixes. Breaking attempts cover the changed behavior and the edge cases named in the goal.
+- **Settings:** reports only, never fixes. Breaking attempts cover the changed behavior and the edge cases named in the goal. Waits for the user between PRs that build on each other.
 - **Reports:** the review packet.
 
 ## 1. Use a fresh reviewer
 
 Run steps 2 to 6 in a subagent that gets only the diff, the goal, `AGENTS.md`, the app map, the decision records that touch the changed area and the `sv-principles` skill (`../sv-principles/SKILL.md` from this folder), never the author's reasoning. Without subagents, use a new session. If neither is possible, start the packet with "Reviewed by the author", so the reader trusts it less.
+
+**Several PRs:**
+
+- **One builds on another, or the user says "one by one":** lowest first. Deliver the packet (step 7), name the next PR and wait for the user's go, since merging or fixing this one can change the next.
+- **Unrelated:** review them in parallel if you can, otherwise one after another.
+
+When a review ends, stop anything it left running.
 
 ## 2. Gather the change and its goal
 
